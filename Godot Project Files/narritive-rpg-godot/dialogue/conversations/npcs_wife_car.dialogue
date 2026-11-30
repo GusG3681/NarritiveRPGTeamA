@@ -19,6 +19,7 @@ else
 		
 		GAME: {{Global.obtain_line}} Alcohol Bottle.
 		$> Global.has_alcohol_bottle = true
+		$> Inventory.add_item("alcohol_bottle")
 		
 		NPCS: Have fun destroying your life, sir. 
 		PC: What?

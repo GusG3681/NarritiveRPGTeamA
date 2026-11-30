@@ -20,6 +20,7 @@ elif: Global.has_xylophone == false:
 
 	Game: {{Global.obtain_line}} Xylophone.
 	$> Global.has_xylophone = true
+	$> Inventory.add_item("xylophone")
 else:
 	NPCS3: I hope that xylophone has found a good owner.
 

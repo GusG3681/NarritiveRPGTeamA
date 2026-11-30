@@ -90,7 +90,9 @@ if Global.son_dialogue_progress == 2:
 
 		PC: “Great. How kind.”
 
-		Game: School Concert Handout obtained.
+		GAME: {{Global.obtain_line}} School Pamphlet.
+		$> Global.has_school_pamphlet = true
+		$> Inventory.add_item("school_pamphlet")
 
 		PC: “I promise I’ll find your Papa, so that we’ll both get what we want.”
 

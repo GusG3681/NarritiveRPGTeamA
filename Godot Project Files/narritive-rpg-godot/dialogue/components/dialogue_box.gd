@@ -162,6 +162,12 @@ func update_dialogue() -> void:
 		var character: Dictionary = CHARACTERS[dialogue_line.character.to_lower()]
 		if character.name == "MARICELA" and not Global.wife_identity_revealed:
 			character_name.text = "UNKNOWN"
+		elif character.name == "ARLENE" and not Global.daughter_identity_revealed:
+			character_name.text = "UNKNOWN"
+		elif character.name == "RONNY" and not Global.son_identity_revealed:
+			character_name.text = "UNKNOWN"
+		elif character.name == "ISKO" and not Global.nickname_revealed:
+			character_name.text = "FRANCISCO"
 		else:
 			character_name.text = character.name
 		if character.side == "left":

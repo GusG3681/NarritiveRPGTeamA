@@ -14,7 +14,7 @@ if Global.daughter_dialogue_progress == 0:
 
 	PC: Uh, mum. Sis. 
 
-	D: GTFO of my sight. 
+	D: Get out of my sight!
 
 	PC: (Can’t see her face but even I can tell she’s glaring at me.)
 	$> Global.daughter_dialogue_progress = 1
@@ -61,13 +61,24 @@ if Global.daughter_dialogue_progress == 1:
 		$> Global.fade_out()
 		#Flashback end
 		
+		D: You always underestimate me. 
+		D: Don’t think you can hide your dirty little secrets away…
+		D: Not anymore.
+
+		PC: (What does she know…?)
+
+		
 		$> Global.daughter_dialogue_progress = 2
 		=> END
 	else:
-		D: GTFO of my sight. 
+		D: Get out of my sight!
 
 		PC: (Can’t see her face but even I can tell she’s glaring at me.)
 		=> END
 if Global.daughter_dialogue_progress == 2:
 	IA: You can't talk to her! Her dialogue isn't finished being written yet!
+	if Global.has_worn_story_book == true:
+		D: 
+	else:
+		D:
 => END

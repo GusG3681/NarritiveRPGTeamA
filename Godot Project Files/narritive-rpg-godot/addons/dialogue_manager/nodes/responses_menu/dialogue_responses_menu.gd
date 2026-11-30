@@ -44,12 +44,9 @@ var _previously_focused_item: Control = null
 
 func _ready() -> void:
 	visibility_changed.connect(func() -> void:
-		print("0")
 		if auto_focus_first_item and visible and get_menu_items().size() > 0:
 			var first_item: Control = get_menu_items()[0]
-			print("1")
 			if first_item.is_inside_tree():
-				print("2")
 				first_item.grab_focus()
 	)
 
@@ -72,6 +69,7 @@ func get_menu_items() -> Array:
 
 ## Prepare the menu for keyboard and mouse navigation.
 func configure_focus() -> void:
+	
 	var items: Array = get_menu_items()
 	for i: int in items.size():
 		var item: Control = items[i]
@@ -188,16 +186,17 @@ func _on_response_mouse_entered(item: Control) -> void:
 
 
 func _on_response_gui_input(event: InputEvent, item: Control, response: Variant) -> void:
-	print(item.name)
-	print(item.name)
+	if event.is_action("ui_accept"):
+		get_viewport().set_input_as_handled()
+		return
+	
 	if "Disallowed" in item.name: return
-	print("1")
 	if event is InputEventMouseButton and event.is_pressed() and event.button_index == MOUSE_BUTTON_LEFT:
 		get_viewport().set_input_as_handled()
 		response_selected.emit(response)
-	elif event.is_action_pressed(&"ui_accept" if next_action.is_empty() else next_action) and item in get_menu_items():
-		get_viewport().set_input_as_handled()
-		response_selected.emit(response)
+	#elif event.is_action_pressed(&"ui_accept" if next_action.is_empty() else next_action) and item in get_menu_items():
+		#get_viewport().set_input_as_handled()
+		#response_selected.emit(response)
 
 
 #endregion
