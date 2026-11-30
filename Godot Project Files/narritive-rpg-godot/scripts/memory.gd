@@ -3,12 +3,13 @@ extends Node2D
 @export var item_name: String = "Memorabilia"
 @export var item_icon: Texture2D = preload("res://art/temporary_art/Polarid-Photo-Print.jpg")
 
-@export var item_scale = Vector2(0.1, 0.1)
+@export var item_scale = Vector2(0.035, 0.035)
 
 @export var dialogue_resource: DialogueResource = preload("res://dialogue/conversations/dialogue.dialogue")
 
 @onready var interaction_area: Area2D = $Area2D
 @onready var text: TextureRect = $TextureRect
+@onready var animation_player = $AnimationPlayer
 var player_in_range = false
 
 var game: Node2D
@@ -18,7 +19,8 @@ func _ready() -> void:
 	interaction_area.body_exited.connect(_on_body_exited)
 	text.visible = false
 	$Sprite2D.texture = item_icon
-	$Sprite2D.scale = item_scale
+	#$Sprite2D.scale = item_scale
+	animation_player.play("rotate")
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -38,12 +40,7 @@ func pick_up() -> void:
 	
 	print("input detected for memory")
 	
-	var item_data = {
-		"name": item_name,
-		"icon": item_icon
-	}
-	
-	if Inventory.add_item(item_data):
+	if Inventory.add_item(item_name):
 		queue_free() # can be added to make the item dissapear after being picked up
 
 func get_game() -> Node2D:

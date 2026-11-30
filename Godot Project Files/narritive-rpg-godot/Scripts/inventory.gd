@@ -7,10 +7,15 @@ signal inventory_changed
 # Array to hold the items picked up in the inventory
 var inventory: Array[Dictionary] = [];
 
-func add_item(item_data: Dictionary) -> bool:
+func add_item(item_name: String) -> bool:
 	if inventory.size() >= max_items:
-		print("Full inventory, couldn't pick up: ", item_data.name)
+		print("Full inventory, couldn't pick up: ", item_name)
 		return false
+	print(Global.MEMORABILIA[item_name].name)
+	var item_data = {
+		"name": Global.MEMORABILIA[item_name].name,
+		"icon": Global.MEMORABILIA[item_name].portrait
+	}
 	
 	inventory.append(item_data)
 	print("Picked up an item: ", item_data.name)

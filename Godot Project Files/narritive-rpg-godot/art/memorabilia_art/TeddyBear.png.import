@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dm8whidkimgwu"
-path="res://.godot/imported/AlcoholBottleWife.png-1e7aaead506a22a71ebb6722e466735c.ctex"
+uid="uid://3p0v1yvkb7t5"
+path="res://.godot/imported/TeddyBear.png-3babf84a2674b0b1588479b9d08551c5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/AlcoholBottleWife.png"
-dest_files=["res://.godot/imported/AlcoholBottleWife.png-1e7aaead506a22a71ebb6722e466735c.ctex"]
+source_file="res://art/memorabilia_art/TeddyBear.png"
+dest_files=["res://.godot/imported/TeddyBear.png-3babf84a2674b0b1588479b9d08551c5.ctex"]
 
 [params]
 

@@ -1,21 +1,68 @@
 [gd_scene format=3 uid="uid://canuk851uyopb"]
 
 [ext_resource type="Script" uid="uid://b20ro0grgsol8" path="res://Scripts/memory.gd" id="1_c5y6f"]
-[ext_resource type="Texture2D" uid="uid://f87wpyynwv7t" path="res://art/temporary_art/Polarid-Photo-Print.jpg" id="2_au0oe"]
+[ext_resource type="Texture2D" uid="uid://b17g3l5hykhlb" path="res://art/ui_art/Rays.png" id="2_djdy4"]
 [ext_resource type="Texture2D" uid="uid://bvjjnxywksaav" path="res://art/ui_art/prompt_ticket.png" id="3_ajd4s"]
+[ext_resource type="Texture2D" uid="uid://3p0v1yvkb7t5" path="res://art/memorabilia_art/TeddyBear.png" id="3_b3577"]
 [ext_resource type="FontFile" uid="uid://bu52gijuv772s" path="res://fonts/prompt_lavinia.otf" id="3_wphb8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3e5j"]
 size = Vector2(250, 260)
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_cylvs"]
+
+[sub_resource type="Animation" id="Animation_v1ayh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rays:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_eflb1"]
+resource_name = "rotate"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Rays:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 3.141592653589793, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_npq4k"]
+_data = {
+&"RESET": SubResource("Animation_v1ayh"),
+&"rotate": SubResource("Animation_eflb1")
+}
+
 [node name="Memory" type="Node2D" unique_id=1269942407]
 z_index = -1
 script = ExtResource("1_c5y6f")
 
+[node name="Rays" type="Sprite2D" parent="." unique_id=1350900202]
+modulate = Color(1, 1, 1, 0.3529412)
+position = Vector2(40, 40)
+scale = Vector2(0.045, 0.045)
+texture = ExtResource("2_djdy4")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2088385121]
 position = Vector2(40, 40)
-scale = Vector2(0.114285715, 0.1)
-texture = ExtResource("2_au0oe")
+scale = Vector2(0.035, 0.035)
+texture = ExtResource("3_b3577")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=357276851]
 
@@ -24,10 +71,10 @@ position = Vector2(40, 40)
 shape = SubResource("RectangleShape2D_e3e5j")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=309431082]
-offset_left = -38.0
-offset_top = -137.0
-offset_right = 140.0
-offset_bottom = -97.0
+offset_left = -40.0
+offset_top = -81.775
+offset_right = 138.0
+offset_bottom = -41.775
 texture = ExtResource("3_ajd4s")
 expand_mode = 5
 stretch_mode = 4
@@ -43,3 +90,11 @@ theme_override_font_sizes/font_size = 16
 text = "[Space] Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=376834301]
+position = Vector2(40, 40)
+scale = Vector2(0.035, 0.035)
+sprite_frames = SubResource("SpriteFrames_cylvs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=274288964]
+libraries/ = SubResource("AnimationLibrary_npq4k")
