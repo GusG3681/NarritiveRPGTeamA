@@ -21,6 +21,7 @@ else
 		NPCS: What?
 		PC: …
 		$> Global.has_alcohol_bottle = true
+		$> Inventory.add_memorabilia("Alcohol Bottle", "res://art/AlcoholBottleWife.png")
 		=> END
 	- Nothing
 		=> END

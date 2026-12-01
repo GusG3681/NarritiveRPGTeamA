@@ -8,6 +8,10 @@ signal inventory_changed
 var inventory: Array[Dictionary] = [];
 
 func add_item(item_data: Dictionary) -> bool:
+	if has_item(item_data.get("name", "")):
+		print("Already have item: ", item_data.get("name"))
+		return false
+		
 	if inventory.size() >= max_items:
 		print("Full inventory, couldn't pick up: ", item_data.name)
 		return false
@@ -17,6 +21,15 @@ func add_item(item_data: Dictionary) -> bool:
 	print("Current inventory: ", inventory.map(func(item): return item.name))
 	inventory_changed.emit()
 	return true
+	
+func add_memorabilia(item_name: String, icon_path: String) -> void:
+	var item_data = {
+		"name": item_name,
+		"icon": load(icon_path),
+		"used": false
+	}
+
+	add_item(item_data)
 		
 func pop_item(item_name: String) -> Dictionary:
 		for i in range(inventory.size()):
@@ -33,6 +46,20 @@ func has_item(item_name: String) -> bool:
 			if item.get("name") == item_name:
 				return true
 		return false
+		
+
+func mark_item_used(item_name: String) -> void:
+	print("Trying to mark as used: ", item_name)
+	print("Current inventory: ", inventory)
+	for item in inventory:
+		print("Checking item: ", item.get("name"))
+
+		if item.get("name") == item_name:
+			item["used"] = true
+			print("SUCCESS: Marked ", item_name, " as used!")
+			inventory_changed.emit()
+			return
+	print("FAILED: Item not found: ", item_name)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

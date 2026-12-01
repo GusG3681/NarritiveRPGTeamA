@@ -141,7 +141,7 @@ func update_dialogue() -> void:
 		action_label.hide()
 		character_name.text = "???" #dialogue_line.character
 
-		var character: Dictionary = CHARACTERS[dialogue_line.character.to_lower()]
+ 		var character: Dictionary = CHARACTERS[dialogue_line.character.to_lower()]
 		if character.name == "MARICELA" and not Global.wife_identity_revealed:
 			character_name.text = "UNKNOWN"
 		else:

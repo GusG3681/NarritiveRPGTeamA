@@ -40,8 +40,10 @@ func pick_up() -> void:
 	
 	var item_data = {
 		"name": item_name,
-		"icon": item_icon
+		"icon": item_icon,
+		"used": false
 	}
+	
 	
 	if Inventory.add_item(item_data):
 		queue_free() # can be added to make the item dissapear after being picked up
