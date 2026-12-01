@@ -1,5 +1,6 @@
 ~ start
 if Global.wife_dialogue_progress == 1 and Global.has_wedding_ring:
+	$> Inventory.mark_item_used("Wedding Ring")
 	~ give_ring
 	PC: Is this yours?
 
@@ -53,6 +54,7 @@ if Global.wife_dialogue_progress == 1 and Global.has_wedding_ring:
 	$> Global.wife_dialogue_progress = 2
 	=> END
 elif Global.wife_dialogue_progress == 2 and Global.has_alcohol_bottle:
+	$> Inventory.mark_item_used("Alcohol Bottle")
 	PC: This…is what I drank?
 	PC: It’s cheap. 
 

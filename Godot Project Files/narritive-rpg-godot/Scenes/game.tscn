@@ -702,7 +702,6 @@ debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 stream = SubResource("AudioStreamMP3_631el")
 
 [node name="locked_door" type="Node2D" parent="." unique_id=1675232276]
-visible = false
 z_index = -2
 position = Vector2(-3000, 4)
 script = ExtResource("5_v158k")
@@ -710,7 +709,7 @@ script = ExtResource("5_v158k")
 [node name="door_trigger1" type="Area2D" parent="locked_door" unique_id=200496912]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="locked_door/door_trigger1" unique_id=2016590903]
-position = Vector2(-858.25, 141.5)
+position = Vector2(-983.25, 141.5)
 shape = SubResource("RectangleShape2D_ukjcv")
 
 [node name="door" type="StaticBody2D" parent="locked_door" unique_id=1181488056]
@@ -759,7 +758,6 @@ scale = Vector2(1.4934638, 2.3343024)
 texture = ExtResource("5_h4fw4")
 
 [node name="car_door0" type="Node2D" parent="." unique_id=1666353116]
-visible = false
 z_index = -2
 position = Vector2(-904.34, 4)
 script = ExtResource("5_v158k")
@@ -845,9 +843,9 @@ shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 
 [node name="gangway2" type="Sprite2D" parent="." unique_id=2127040717]
-z_index = 2
-position = Vector2(1352.0001, 47.5)
-scale = Vector2(0.5228755, 2.334)
+z_index = -2
+position = Vector2(1332.5, 47.5)
+scale = Vector2(1.0996734, 2.334)
 texture = ExtResource("5_h4fw4")
 
 [node name="car_door2" type="Node2D" parent="." unique_id=1365764684]
@@ -938,9 +936,9 @@ shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 
 [node name="gangway3" type="Sprite2D" parent="." unique_id=1903164641]
-z_index = 2
-position = Vector2(3820.8, 47.5)
-scale = Vector2(1.182, 2.334)
+z_index = -2
+position = Vector2(3838.246, 47.5)
+scale = Vector2(1.1249869, 2.334)
 texture = ExtResource("5_h4fw4")
 
 [node name="car_door4" type="Node2D" parent="." unique_id=673478432]
@@ -1084,6 +1082,8 @@ position = Vector2(-317, 81)
 dialogue_resource = ExtResource("22_ese38")
 
 [node name="Memory" parent="." unique_id=1269942407 instance=ExtResource("10_vtaks")]
+position = Vector2(-472, 360)
+item_name = "Wedding Ring"
 position = Vector2(-596, 340)
 item_name = "wedding_ring"
 item_icon = ExtResource("26_0sl42")

@@ -34,14 +34,25 @@ func _ready() -> void:
 	add_to_group("inventory_menu")
 	
 func refresh() -> void:
+	print("INVENTORY MENU REFRESHED")
 	for i in slot_icons.size():
 		if i < Inventory.inventory.size():
 			var item: Dictionary = Inventory.inventory[i]
 			var icon = item.get("icon")
 			slot_icons[i].texture = icon if icon != null else placeholder_texture
+
+			var is_used: bool = item.get("used", false)
+			print("Item: ", item.get("name"), " | Used: ", is_used)
+
+			if is_used:
+				print("Item dimming.")
+				slot_icons[i].modulate = Color(0.3, 0.3, 0.3, 1.0)
+			else:
+				slot_icons[i].modulate = Color.WHITE
+
 		else:
-			slot_icons[i].texture = null;
-	
+			slot_icons[i].texture = null
+			slot_icons[i].modulate = Color.WHITE
 func set_panel_visible(value: bool) -> void:
 	panel.visible = value
 
