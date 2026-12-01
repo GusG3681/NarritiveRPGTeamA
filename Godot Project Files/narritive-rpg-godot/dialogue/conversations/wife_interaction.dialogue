@@ -1,6 +1,7 @@
 ~ start
 if Global.wife_dialogue_progress == 1 and Global.has_wedding_ring:
 	$> Inventory.mark_item_used("Wedding Ring")
+	~ give_ring
 	PC: Is this yours?
 
 	W: …
@@ -125,7 +126,9 @@ elif Global.wife_dialogue_progress == 3:
 	W: You misunderstand. I never did. 
 	W: I simply stayed sitting down, chewing upon the taste of lost catharsis…waiting for the courage to give you these.
 
+	GAME: {{Global.obtain_line}} Divorce Papers.
 	$> Global.has_divorce_papers = true
+	$> Inventory.add_item("divorce_papers")
 
 	PC: …
 	W: The door is open. 
@@ -139,6 +142,7 @@ elif Global.wife_dialogue_progress == 4:
 	=> END
 elif Global.wife_dialogue_progress == 0:
 	W: …welcome home, {{Global.father_name}}.
+	$> Global.nickname_revealed = true
 
 	PC: What? How do you–
 	PC: (How do they know my name?)
@@ -150,6 +154,8 @@ elif Global.wife_dialogue_progress == 0:
 
 	PC: (This is disturbing to look at.)
 	$> Global.wife_dialogue_progress = 1
+	if Global.has_wedding_ring:
+		=> give_ring
 	=> END
 elif Global.wife_dialogue_progress == 1:
 	W: …welcome home, {{Global.father_name}}.

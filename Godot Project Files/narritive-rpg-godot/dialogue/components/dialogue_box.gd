@@ -60,6 +60,12 @@ const CHARACTERS = {
 		side = "right",
 		color = Color("668071ff")
 	},
+	d = {
+	#	portrait = preload("res://portraits/nathan.svg"),
+		name = "ARLENE",
+		side = "right",
+		color = Color("b6546eff")
+	},
 	npc3 = {
 	#	portrait = preload("res://portraits/nathan.svg"),
 		name = "PASSENGER",
@@ -78,6 +84,12 @@ const CHARACTERS = {
 		side = "right",
 		color = Color("668071ff")
 	},
+	s = {
+	#	portrait = preload("res://portraits/nathan.svg"),
+		name = "RONNY",
+		side = "right",
+		color = Color("c4ab60ff")
+	},
 	npc5 = {
 	#	portrait = preload("res://portraits/nathan.svg"),
 		name = "PASSENGER",
@@ -95,6 +107,12 @@ const CHARACTERS = {
 		name = "PASSENGER",
 		side = "right",
 		color = Color("668071ff")
+	},
+	game = {
+	#	portrait = preload("res://portraits/nathan.svg"),
+		name = "INVENTORY UPDATED",
+		side = "left",
+		color = Color("a8a8a8ff")
 	}
 }
 
@@ -144,6 +162,12 @@ func update_dialogue() -> void:
  		var character: Dictionary = CHARACTERS[dialogue_line.character.to_lower()]
 		if character.name == "MARICELA" and not Global.wife_identity_revealed:
 			character_name.text = "UNKNOWN"
+		elif character.name == "ARLENE" and not Global.daughter_identity_revealed:
+			character_name.text = "UNKNOWN"
+		elif character.name == "RONNY" and not Global.son_identity_revealed:
+			character_name.text = "UNKNOWN"
+		elif character.name == "ISKO" and not Global.nickname_revealed:
+			character_name.text = "FRANCISCO"
 		else:
 			character_name.text = character.name
 		if character.side == "left":

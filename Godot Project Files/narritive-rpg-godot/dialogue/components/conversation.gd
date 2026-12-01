@@ -31,16 +31,7 @@ signal dialogue_finished
 signal on_transition_finished
 
 #Memorabilia images
-const MEMORABILIA = {
-	wedding_ring = {
-		portrait = preload("res://art/RingWife.png"),
-		name = "Wedding Ring",
-	},
-	alcohol_bottle = {
-		portrait = preload("res://art/AlcoholBottleWife.png"),
-		name = "Alcohol_Bottle",
-	}
-}
+
 
 #region Hooks
 
@@ -181,7 +172,7 @@ func hide_text() -> void:
 	animation_player.play("hide_text")
 
 func show_memorabilia(memorabilia_to_show: String) -> void:
-	var memory: Dictionary = MEMORABILIA[memorabilia_to_show]
+	var memory: Dictionary = Global.MEMORABILIA[memorabilia_to_show]
 	memorabilia_tex.texture = memory.portrait
 	print(memory.portrait)
 	animation_player.play("show_mem")

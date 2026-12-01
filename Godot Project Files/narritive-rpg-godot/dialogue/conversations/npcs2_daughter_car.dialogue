@@ -1,11 +1,23 @@
 ~ start
-Nathan: [[Hi|Hello|Howdy]], this is some dialogue.
-Nathan: Here are some choices.
-- First one
-	Nathan: You picked the first one.
-- Second one
-	Nathan: You picked the second one.
-- Start again => start
-- End the conversation => END
-Nathan: For more information see the online documentation.
+if Global.has_worn_story_book == true:
+	NPCS2: It's a bit early to be renewing that book again, don't you think?
+	=> END
+if Global.daughter_dialogue_progress < 2:
+	NPCS2: Are you here to return your book? It’s about three days overdue, but I make exceptions.
+	PC: What book? What are you talking about?
+NPCS2: Are you here to return your book? It’s about three days overdue, but I make exceptions.
+- Return it
+	NPCS2: I would check it back in if you even had it in the first place. But right now, standing in front of me, it looks like you…
+	NPCS2: Don’t.
+	=> END
+- Renew it
+	NPCS2: If that’s the case, make sure to return it on time next time. 
+	NPCS2: And don’t dog-ear the pages, hm?
+	
+	GAME: {{Global.obtain_line}} Worn Story Book.
+	$> Global.has_worn_story_book = true
+	$> Inventory.add_item("worn_story_book")
+	=> END
+- Nothing
+
 => END
