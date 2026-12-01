@@ -68,7 +68,7 @@ const MEMORABILIA = {
 	},
 	alcohol_bottle = {
 		portrait = preload("res://art/memorabilia_art/AlcoholBottleWife.png"),
-		name = "Alcohol_Bottle",
+		name = "Alcohol Bottle",
 	},
 	divorce_papers = {
 		portrait = preload("res://art/memorabilia_art/DivorcePapersWife.png"),

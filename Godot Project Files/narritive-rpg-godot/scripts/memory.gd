@@ -40,14 +40,7 @@ func pick_up() -> void:
 	
 	print("input detected for memory")
 	
-  var item_data = {
-		"name": item_name,
-		"icon": item_icon,
-		"used": false
-	}
-	
-	
-	if Inventory.add_item(item_data):
+	if Inventory.add_item(item_name):
 		queue_free() # can be added to make the item dissapear after being picked up
 
 func get_game() -> Node2D:

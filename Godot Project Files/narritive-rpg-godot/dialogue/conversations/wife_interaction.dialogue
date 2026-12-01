@@ -1,7 +1,7 @@
 ~ start
 if Global.wife_dialogue_progress == 1 and Global.has_wedding_ring:
-	$> Inventory.mark_item_used("Wedding Ring")
 	~ give_ring
+	$> Inventory.mark_item_used("Wedding Ring")
 	PC: Is this yours?
 
 	W: …
