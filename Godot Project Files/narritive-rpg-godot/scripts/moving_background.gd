@@ -20,6 +20,7 @@ func _ready() -> void:
 	background1.texture = image
 	background2.texture = image
 	background2.flip_h = true
+	background2.scale = background1.scale
 	width = background1.get_rect().size.x * abs(background1.scale.x)
 	background2.position.y = background1.position.y
 	background2.position.x = background1.position.x + width

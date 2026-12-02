@@ -62,3 +62,6 @@ sprite_frames = SubResource("SpriteFrames_e3e5j")
 animation = &"Stand"
 autoplay = "Stand"
 flip_h = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1965584883]
+enabled = false

@@ -10,7 +10,7 @@ extends Node2D
 @export var scribbleOffset = Vector2(0, 0)
 
 @export var NPCImageTexture = preload("res://art/temporary_art/shadow.png")
-@export var NPCImageScale = Vector2(0.7, 0.7)
+@export var NPCImageScale = Vector2(0.11, 0.11)
 
 @onready var npc_image = $Sprite2D
 @onready var interaction_area: Area2D = $Area2D
@@ -46,6 +46,12 @@ func setup_important() -> void:
 
 func setup_normal() -> void:
 	scribble_image.visible = false
+	var flipper = randi() % 2
+	if flipper:
+		$Sprite2D.flip_h = true
+	
+	var mult = 1.1 - randf() * 0.2
+	npc_image.scale *= mult
 	
 # Dialogue calls the reveal, whcih passes through global and is called here to change the character's idemtity to the revealed form
 func reveal_identity() -> void:
