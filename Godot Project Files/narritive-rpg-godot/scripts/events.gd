@@ -13,3 +13,5 @@ signal settings_request
 # when the end of the wife interaction happens 
 # (collecting the last piece of memorbillia)
 signal finished_wife_car
+signal finished_daughter_car
+signal finished_son_car
