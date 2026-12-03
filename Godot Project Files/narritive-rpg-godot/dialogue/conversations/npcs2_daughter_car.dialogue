@@ -5,6 +5,7 @@ if Global.has_worn_story_book == true:
 if Global.daughter_dialogue_progress < 2:
 	NPCS2: Are you here to return your book? It’s about three days overdue, but I make exceptions.
 	PC: What book? What are you talking about?
+	=> END
 NPCS2: Are you here to return your book? It’s about three days overdue, but I make exceptions.
 - Return it
 	NPCS2: I would check it back in if you even had it in the first place. But right now, standing in front of me, it looks like you…
