@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bbilbtj166htc"
+path="res://.godot/imported/enter_son_car.dialogue-fce29e9d90a545525899d4a1c69f46c3.tres"
+
+[deps]
+
+source_file="res://dialogue/conversations/enter_son_car.dialogue"
+dest_files=["res://.godot/imported/enter_son_car.dialogue-fce29e9d90a545525899d4a1c69f46c3.tres"]
+
+[params]
+
+defaults=true
