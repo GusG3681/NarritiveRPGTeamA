@@ -76,9 +76,103 @@ if Global.daughter_dialogue_progress == 1:
 		PC: (Can’t see her face but even I can tell she’s glaring at me.)
 		=> END
 if Global.daughter_dialogue_progress == 2:
-	IA: You can't talk to her! Her dialogue isn't finished being written yet!
 	if Global.has_worn_story_book == true:
-		D: 
+		PC: This is the story, right?
+		PC: The one with Sir Wigglesworth or something–
+		
+		D: Woodsworth. 
+
+		PC: …I see.
+
+		D: No matter how many times we read that story…
+		D: It never really did feel like you finished it. 
+
+		#Flashback start
+		$> Global.fade_in()
+		$> Global.show_memorabilia("worn_story_book")
+
+		D: Luna, Luna, Luna. Where do you think dad goes at night?
+		D: …
+
+		D: Oh, he forgot his book. 
+		D: I should give it back to him. 
+		D: Now, where did he go?
+
+		PC: Listen sweetie, I’ll be there soon. 
+
+		D: He’s talking to someone?
+
+		PC: I just had a few unfortunate responsibilities to take care of. 
+		PC: They’re overbearing, honestly. A real pain.
+
+		PC: But it’s all good now, sweetie. 
+		PC: I’ll be there soon. 
+		PC: My entire family’s asleep. 
+
+		PC: They’ll never know, right?
+
+		$> Global.hide_memorabilia()
+		$> Global.fade_out()
+		#End Flashback
+
+		PC: …
+		
+		$> Global.daughter_dialogue_progress = 3
+		=> final
 	else:
-		D:
+		D: Don’t think you can hide your dirty little secrets away…
+		D: Not anymore.
+
+		PC: (What does she know…?)
+		PC: (That memory felt incomplete. I'm still forgetting something.)
+		PC: (Perhaps I can find something to jog my memory. It's worked well so far.)
+		=> END
+if Global.daughter_dialogue_progress == 3:
+	~ final
+	D: This spite, this growing hatred. 
+	D: How did you go from the dad you were then, to the man you are now?
+
+	D: …why can’t we go back to what it used to be?
+
+	PC: How can you say that I changed when you’re acting like this?
+	PC: Your attitude has become so abrasive, it’s become painful to talk with you.
+
+	D: You mean talk at you.
+
+	PC: Why do I have to change when you changed too?
+	PC: When did your actions become my responsibility?
+
+	D: Don’t you see?
+	D: You’re only proving my point.
+	D: But if you want to be a blind fool, be my guest.
+
+	PC: I don’t understand.
+
+	D: …here. 
+
+	GAME: {{Global.obtain_line}} Woodsworth Figurine.
+	$> Global.has_woodsworth_figurine = true
+	$> Inventory.add_item("woodsworth_figurine")
+	PC: "In the chase of some ignoble dream, where did the squire go?"
+
+	$> Global.daughter_identity_revealed = true
+	$> Global.reveal_charcter("Daughter")
+	$> Events.finished_daughter_car.emit()
+
+	D: What’s the point of carrying a fragment of the past when it clearly doesn’t exist anymore?
+	D: Take my hatred. 
+	D: It’s the only thing of mine you will take with you. 
+
+	PC: It was just a small fling in the past!
+	PC: Maybe…maybe I shouldn’t have done it. 
+	PC: But it’s not like I’m doing it now!
+
+	D: …
+	D: Leave. 
+	$> Global.daughter_dialogue_progress = 4
+	=> END
+if Global.daughter_dialogue_progress == 4:
+	D: Why are you still here? To grovel?
+	D: I thought I told you to leave!
+	=> END
 => END

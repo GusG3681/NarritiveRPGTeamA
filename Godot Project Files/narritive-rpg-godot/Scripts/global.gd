@@ -22,6 +22,7 @@ var wife_identity_revealed: bool = false
 # daughter progress checks
 var has_teddy_bear: bool = false
 var has_worn_story_book: bool = false
+var has_woodsworth_figurine: bool = false
 var daughter_dialogue_progress: int = 0
 var daughter_identity_revealed: bool = false
 
@@ -82,7 +83,7 @@ const MEMORABILIA = {
 		portrait = preload("res://art/memorabilia_art/TeddyBear.png"),
 		name = "Worn Story Book",
 	},
-	dont_know_1 = {
+	woodsworth_figurine = {
 		portrait = preload("res://art/memorabilia_art/TeddyBear.png"),
 		name = "???",
 	},
