@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cwsdjr7pjckha" path="res://art/SubwayBackgroundTemplate_Wife.png" id="8_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://h1gtmgwfpjuv" path="res://Scenes/npc.tscn" id="9_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://bgvhn46lnpfy6" path="res://Music/WifeThemeRevealed.wav" id="9_631el"]
+[ext_resource type="AudioStream" uid="uid://4ten768f254h" path="res://art/EndingTheme.wav" id="10_6xvgv"]
 [ext_resource type="Texture2D" uid="uid://c0ggr2kahn0jx" path="res://art/FinalCarBackground.png" id="10_ca42v"]
 [ext_resource type="AudioStream" uid="uid://dbeit30j24jy2" path="res://Music/glitch9_dialogue_sfx.wav" id="10_vs120"]
 [ext_resource type="PackedScene" uid="uid://canuk851uyopb" path="res://Scenes/memory.tscn" id="10_vtaks"]
@@ -82,8 +83,12 @@ stream_0 = ExtResource("8_6a4tp")
 stream_count = 1
 stream_0 = ExtResource("9_631el")
 
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_27v5i"]
+stream_count = 1
+stream_0 = ExtResource("10_6xvgv")
+
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_vm72l"]
-clip_count = 7
+clip_count = 8
 clip_0/name = &"Ambience"
 clip_0/stream = SubResource("AudioStreamPlaylist_bxfb1")
 clip_0/auto_advance = 0
@@ -105,6 +110,9 @@ clip_5/auto_advance = 0
 clip_6/name = &"WifeRevealed"
 clip_6/stream = SubResource("AudioStreamPlaylist_g24l8")
 clip_6/auto_advance = 0
+clip_7/name = &"EndingTheme"
+clip_7/stream = SubResource("AudioStreamPlaylist_27v5i")
+clip_7/auto_advance = 0
 initial_clip = 4
 _transitions = {
 Vector2i(0, 0): {
