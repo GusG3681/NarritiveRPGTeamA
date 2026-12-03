@@ -2,8 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d4ba0p7821cyq" path="res://art/Door_cover.png" id="1_e8mo3"]
 [ext_resource type="Script" uid="uid://c66mt6uoa1otv" path="res://scripts/door_transition.gd" id="2_o6fx4"]
-[ext_resource type="Texture2D" uid="uid://dak73pkngeeqe" path="res://art/Left Door.png" id="3_48ax3"]
-[ext_resource type="Texture2D" uid="uid://crji4nqg0ontg" path="res://art/Right Door.png" id="4_lbivr"]
+[ext_resource type="Texture2D" uid="uid://djimxxt4coh4i" path="res://art/FullDoorImage.png" id="3_48ax3"]
 [ext_resource type="Texture2D" uid="uid://coe3p7exkt58m" path="res://art/DoorTop.png" id="5_lbivr"]
 
 [sub_resource type="Animation" id="Animation_xt5r8"]
@@ -282,7 +281,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e3e5j"]
-size = Vector2(1786, 876)
+size = Vector2(1606, 876)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71ve3"]
 size = Vector2(273.5, 870.5)
@@ -312,7 +311,7 @@ position = Vector2(20.811892, 145.94809)
 scale = Vector2(1.1395476, 1.5788139)
 texture = ExtResource("3_48ax3")
 polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -149.13846, 200.18306, -235.01598, 157.39528)
-uv = PackedVector2Array(1.524353, -0.30877304, 157.2515, -0.30877304, 155.82391, 366.7978, 0.94384766, 366.7978)
+uv = PackedVector2Array(0, 0, 255.99998, 0, 264, 656, 0, 655.99994)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2012699478]
 libraries/ = SubResource("AnimationLibrary_ctg11")
@@ -321,9 +320,9 @@ libraries/ = SubResource("AnimationLibrary_ctg11")
 z_index = -2
 position = Vector2(112, 206.25693)
 scale = Vector2(1.1395476, 1.5911655)
-texture = ExtResource("4_lbivr")
+texture = ExtResource("3_48ax3")
 polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -149.13846, 200.18306, -235.01598, 157.39528)
-uv = PackedVector2Array(1.524353, -0.30877304, 157.2515, -0.30877304, 155.82391, 366.7978, 0.94384766, 366.7978)
+uv = PackedVector2Array(296, 0, 624, 0, 624, 656, 303.99997, 656)
 
 [node name="second_left_door" type="Polygon2D" parent="." unique_id=99685462]
 z_index = -2
@@ -331,20 +330,20 @@ position = Vector2(-109, 198)
 scale = Vector2(-1.14, 1.579)
 texture = ExtResource("3_48ax3")
 polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -149.13846, 200.18306, -235.01598, 157.39528)
-uv = PackedVector2Array(1.524353, -0.30877304, 157.2515, -0.30877304, 155.82391, 366.7978, 0.94384766, 366.7978)
+uv = PackedVector2Array(247.99994, 0, -64.00001, 0, -64, 656, 247.99997, 656)
 
 [node name="second_right_door" type="Polygon2D" parent="." unique_id=1533100066]
 z_index = -2
 position = Vector2(-9.999999, 139.99998)
 scale = Vector2(-1.14, 1.591)
-texture = ExtResource("4_lbivr")
+texture = ExtResource("3_48ax3")
 polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -149.13846, 200.18306, -235.01598, 157.39528)
-uv = PackedVector2Array(1.524353, -0.30877304, 157.2515, -0.30877304, 155.82391, 366.7978, 0.94384766, 366.7978)
+uv = PackedVector2Array(-64, 8.000002, 272, 8, 272, 656, -64, 656)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=183713439]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1827640624]
-position = Vector2(-2, 81)
+position = Vector2(2, 81)
 shape = SubResource("RectangleShape2D_e3e5j")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=436899235]

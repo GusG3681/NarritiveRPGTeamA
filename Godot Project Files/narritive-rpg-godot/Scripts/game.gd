@@ -13,6 +13,9 @@ var ui_layer: CanvasLayer
 # variable to wait until the wife dialogue is complete so that the door unlocks afterwards
 var pending_wife_unlock = false
 
+# variable to wait until the daughter dialogue is complete so that the door unlocks afterwards
+var pending_daughter_unlock = false
+
 #list of onready calls for objects
 
 # variables needed for handling dialogue
@@ -60,6 +63,8 @@ func _ready() -> void:
 	Events.settings_request.connect(_on_settings_request)
 	Events.exit_request.connect(_on_exit_request)
 	Events.finished_wife_car.connect(_on_finished_wife_car_recieved)
+	Events.finished_daughter_car.connect(_on_finished_daughter_car_recieved)
+	Events.finished_son_car.connect(_on_finished_son_car_recieved)
 	
 	is_pregame_dialogue = true
 	call_dialogue(autorun_dialogue.pregame.script, true, true, true)
@@ -100,7 +105,7 @@ func call_dialogue(dialogue_resource, blackscreen: bool = false, skip_fade: bool
 		return
 	if is_intro_dialogue:
 		is_intro_dialogue = false
-	player_talking = true	
+	player_talking = true
 	player = get_tree().get_first_node_in_group("player")
 	player.can_move = false
 	player.stop_walking()
@@ -157,4 +162,27 @@ func _on_finished_wife_car_recieved() -> void:
 	CarDoor.door_locks['car_door3'] = true
 	get_tree().current_scene.get_node('Doorway_2').unlock()
 	print('unlock:' + str(CarDoor.door_locks['car_door2']))
+
+
+func _on_finished_daughter_car_recieved() -> void:
+	$Daughter.scribble_turn_off()
+	AudioGlobal.daughter = 'revealed'
+	AudioGlobal.current_car_npc = 'revealed'
+	# pending_daughter_unlock = true # doesn't immediately unlock the doors, waits for wife dialogue to be freed from queue
+
+	CarDoor.door_locks['car_door4'] = true
+	CarDoor.door_locks['car_door5'] = true
+	get_tree().current_scene.get_node('Doorway_3').unlock()
+	#print('unlock:' + str(CarDoor.door_locks['car_door2']))
+
+
+func _on_finished_son_car_recieved() -> void:
+	$Son.scribble_turn_off()
+	AudioGlobal.son = 'revealed'
+	AudioGlobal.current_car_npc = 'revealed'
+	# pending_daughter_unlock = true # doesn't immediately unlock the doors, waits for wife dialogue to be freed from queue
+
+	CarDoor.door_locks['car_door6'] = true
+	get_tree().current_scene.get_node('Doorway_4').unlock()
+	#print('unlock:' + str(CarDoor.door_locks['car_door2']))
 	
