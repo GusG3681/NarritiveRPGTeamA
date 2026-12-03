@@ -154,5 +154,7 @@ func _on_finished_wife_car_recieved() -> void:
 	pending_wife_unlock = true # doesn't immediately unlock the doors, waits for wife dialogue to be freed from queue
 
 	CarDoor.door_locks['car_door2'] = true
+	CarDoor.door_locks['car_door3'] = true
+	get_tree().current_scene.get_node('Doorway_2').unlock()
 	print('unlock:' + str(CarDoor.door_locks['car_door2']))
 	
