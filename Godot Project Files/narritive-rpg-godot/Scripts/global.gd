@@ -80,12 +80,12 @@ const MEMORABILIA = {
 		name = "Teddy Bear",
 	},
 	worn_story_book = {
-		portrait = preload("res://art/memorabilia_art/TeddyBear.png"),
+		portrait = preload("res://art/memorabilia_art/Book.png"),
 		name = "Worn Story Book",
 	},
 	woodsworth_figurine = {
-		portrait = preload("res://art/memorabilia_art/TeddyBear.png"),
-		name = "???",
+		portrait = preload("res://art/memorabilia_art/Figurine.png"),
+		name = "Woodsworth Figurine",
 	},
 	messy_music_sheet = {
 		portrait = preload("res://art/memorabilia_art/MessyMusicSheet.png"),
