@@ -18,9 +18,13 @@ if Global.daughter_dialogue_progress == 0:
 
 	PC: (Can’t see her face but even I can tell she’s glaring at me.)
 	$> Global.daughter_dialogue_progress = 1
+	if Global.has_teddy_bear == true:
+		=> continue
 	=> END
 if Global.daughter_dialogue_progress == 1:
+	~ continue
 	if Global.has_teddy_bear == true:
+		$> Inventory.mark_item_used("Teddy Bear")
 		PC: Is this yours?
 
 		D: What!? Where did you get that??
@@ -77,6 +81,7 @@ if Global.daughter_dialogue_progress == 1:
 		=> END
 if Global.daughter_dialogue_progress == 2:
 	if Global.has_worn_story_book == true:
+		$> Inventory.mark_item_used("Worn Story Book")
 		PC: This is the story, right?
 		PC: The one with Sir Wigglesworth or something–
 		
