@@ -24,6 +24,12 @@ var game: Node2D
 var player_in_range = false
 var curSpeech = 0
 
+#used for floating wisps
+var upDown = 0
+var yShift = 0
+var target = 0
+@onready var originalPos = $Sprite2D.position
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	interaction_area.body_entered.connect(_on_body_entered)
@@ -53,9 +59,7 @@ func setup_normal() -> void:
 	var mult = 1.1 - randf() * 0.2
 	npc_image.scale *= mult
 	
-# Dialogue calls the reveal, whcih passes through global and is called here to change the character's idemtity to the revealed form
-func reveal_identity() -> void:
-	pass
+	$AnimationPlayer.play("float", -1, randf() * 0.6 + 0.3)
 
 func scribble_turn_off() -> void:
 	for i in range(100):
@@ -67,6 +71,24 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("Interact") and player_in_range:
 		interact()
 
+"""
+func _physics_process(delta: float) -> void:
+	if not important:
+		if upDown == 0:
+			if yShift <= 0:
+				upDown = 1
+				target = (randi() % 20) + 10
+			else:
+				yShift -= 0.5
+				npc_image.position = originalPos + Vector2(0, yShift)
+				
+		else:
+			if yShift >= target:
+				upDown = 0
+			else:
+				yShift += 0.5
+				npc_image.position = originalPos + Vector2(0, yShift)
+"""
 
 func interact() -> void:
 	if get_game().player_talking:

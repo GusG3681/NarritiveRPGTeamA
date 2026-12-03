@@ -1,7 +1,7 @@
 ~ start
 PC: What’s this? 
 PC: A…teddy bear?
-PC: Why is it on the floor?
+PC: Why is it just lying here?
 
 GAME: {{Global.obtain_line}} Teddy Bear.
 $> Global.has_teddy_bear = true
