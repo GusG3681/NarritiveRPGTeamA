@@ -39,7 +39,7 @@ func update_music():
 		"car1":    {"revealed": "WifeRevealed", "hidden": "WifeHidden"}, # Wife Car
 		"car2":    {"revealed": "DaughterRevealed", "hidden": "DaughterHidden"}, # Daughter Car
 		"car3":    {"revealed": "SonVoiced", "hidden": "SonInstrum"}, # Son Car
-		"back_car":  {"revealed": "Ambience", "hidden": "Ambience"},
+		"back_car":  {"revealed": "EndingTheme", "hidden": "EndingTheme"},
 		"front_car": {"revealed": "Ambience", "hidden": "Ambience"}
 	}
 	

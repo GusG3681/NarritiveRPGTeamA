@@ -13,6 +13,7 @@ var nickname_revealed: bool = false
 var obtain_line: String = "Isko obtained the"
 
 # wife prgress checks
+var has_entered_wife_car: bool = false
 var has_wedding_ring: bool = false
 var has_alcohol_bottle: bool = false
 var wife_dialogue_progress: int = 0
@@ -20,6 +21,7 @@ var has_divorce_papers: bool = false
 var wife_identity_revealed: bool = false
 
 # daughter progress checks
+var has_entered_daughter_car: bool = false
 var has_teddy_bear: bool = false
 var has_worn_story_book: bool = false
 var has_woodsworth_figurine: bool = false
@@ -27,6 +29,7 @@ var daughter_dialogue_progress: int = 0
 var daughter_identity_revealed: bool = false
 
 # son progress checks
+var has_entered_son_car: bool = false
 var has_messy_music_sheet: bool = false
 var has_xylophone: bool = false
 var has_school_pamphlet: bool = false

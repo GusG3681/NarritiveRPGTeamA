@@ -1,27 +1,29 @@
 [gd_scene format=4 uid="uid://flpjwrhuf2jt"]
 
-[ext_resource type="Script" uid="uid://br47ffimcneqi" path="res://scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="Script" uid="uid://cdm5xj0mext56" path="res://scripts/world_audio_manager.gd" id="2_85qyi"]
-[ext_resource type="PackedScene" uid="uid://ctbwwpa1v6vg2" path="res://scenes/main_character.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://br47ffimcneqi" path="res://Scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://cdm5xj0mext56" path="res://Scripts/world_audio_manager.gd" id="2_85qyi"]
+[ext_resource type="PackedScene" uid="uid://ctbwwpa1v6vg2" path="res://Scenes/main_character.tscn" id="2_lnu2h"]
 [ext_resource type="AudioStream" uid="uid://dhavykc0vqhl5" path="res://Music/DaughterThemeHidden.wav" id="3_exi56"]
 [ext_resource type="AudioStream" uid="uid://c8h6fyejpn2kt" path="res://Music/DaughterThemeRevealed.wav" id="4_7t8sx"]
-[ext_resource type="Script" uid="uid://bnuisoccqvcit" path="res://scripts/music_trigger.gd" id="4_ldgsr"]
+[ext_resource type="Script" uid="uid://bnuisoccqvcit" path="res://Scripts/music_trigger.gd" id="4_ldgsr"]
 [ext_resource type="AudioStream" uid="uid://sn1c21iryukj" path="res://Music/ChildVoiced.wav" id="5_mg4q0"]
-[ext_resource type="Script" uid="uid://colu7hwbp1d6v" path="res://scripts/car_door.gd" id="5_v158k"]
+[ext_resource type="Script" uid="uid://colu7hwbp1d6v" path="res://Scripts/car_door.gd" id="5_v158k"]
 [ext_resource type="AudioStream" uid="uid://dcpwo7wjs4gca" path="res://Music/ChildInstrumental.wav" id="6_vm72l"]
 [ext_resource type="AudioStream" uid="uid://dr61pjokityyn" path="res://Music/NRPGAmbiance.wav" id="7_f3c8l"]
 [ext_resource type="AudioStream" uid="uid://dqnw3808cpry" path="res://Music/WifeThemeHidden.wav" id="8_6a4tp"]
 [ext_resource type="Texture2D" uid="uid://cwsdjr7pjckha" path="res://art/SubwayBackgroundTemplate_Wife.png" id="8_ssvqc"]
 [ext_resource type="PackedScene" uid="uid://h1gtmgwfpjuv" path="res://scenes/npc.tscn" id="9_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://bgvhn46lnpfy6" path="res://Music/WifeThemeRevealed.wav" id="9_631el"]
+[ext_resource type="AudioStream" uid="uid://4ten768f254h" path="res://art/EndingTheme.wav" id="10_6xvgv"]
 [ext_resource type="Texture2D" uid="uid://c0ggr2kahn0jx" path="res://art/FinalCarBackground.png" id="10_ca42v"]
 [ext_resource type="AudioStream" uid="uid://dbeit30j24jy2" path="res://Music/glitch9_dialogue_sfx.wav" id="10_vs120"]
 [ext_resource type="PackedScene" uid="uid://canuk851uyopb" path="res://scenes/memory.tscn" id="10_vtaks"]
 [ext_resource type="AudioStream" uid="uid://wk3a2chhyk4c" path="res://Music/glitch8_interaction_sfx.wav" id="11_v2cs8"]
 [ext_resource type="Texture2D" uid="uid://btjv8bkguwsol" path="res://art/SubwayBackgroundTemplate_Son.png" id="12_264po"]
 [ext_resource type="Texture2D" uid="uid://b40fjdtw5song" path="res://art/SubwayBackgroundTemplate.png" id="12_o8ni1"]
-[ext_resource type="Script" uid="uid://dio0ybgpmir2e" path="res://scripts/main_camera.gd" id="15_ir15t"]
-[ext_resource type="PackedScene" uid="uid://cdb2ac6v36glf" path="res://scenes/inventory_menu.tscn" id="17_ewbju"]
+[ext_resource type="Script" uid="uid://dio0ybgpmir2e" path="res://Scripts/main_camera.gd" id="15_ir15t"]
+[ext_resource type="PackedScene" uid="uid://cdb2ac6v36glf" path="res://Scenes/inventory_menu.tscn" id="17_ewbju"]
+[ext_resource type="Script" uid="uid://ke5jmrh6cu43" path="res://Scripts/auto_dialogue_trigger.gd" id="17_wr3wg"]
 [ext_resource type="Texture2D" uid="uid://c58repa3ewvls" path="res://art/SubwayBackgroundTemplate_Daughter (1).png" id="18_i4re6"]
 [ext_resource type="PackedScene" uid="uid://cmt0ocaxrh3jr" path="res://scenes/text_scroller_sign.tscn" id="20_1kice"]
 [ext_resource type="Resource" uid="uid://brhnaeaeo3w2u" path="res://dialogue/conversations/npc1_wife_car.dialogue" id="20_mucmn"]
@@ -51,7 +53,7 @@
 [ext_resource type="Texture2D" uid="uid://bwg7q5ftgri2x" path="res://art/WindowBackground_Wife.png" id="48_rm0al"]
 [ext_resource type="Texture2D" uid="uid://2k08vlv6gvt" path="res://art/WindowBackground_Daughter.png" id="49_i4re6"]
 [ext_resource type="Texture2D" uid="uid://1mlgept7r6iq" path="res://art/WindowBackground_Son.png" id="50_pf7vy"]
-[ext_resource type="PackedScene" uid="uid://tof0qpjy58xc" path="res://scenes/door_transition.tscn" id="54_3hbvx"]
+[ext_resource type="PackedScene" uid="uid://tof0qpjy58xc" path="res://Scenes/door_transition.tscn" id="54_3hbvx"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_bxfb1"]
 stream_count = 1
@@ -81,8 +83,12 @@ stream_0 = ExtResource("8_6a4tp")
 stream_count = 1
 stream_0 = ExtResource("9_631el")
 
+[sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_27v5i"]
+stream_count = 1
+stream_0 = ExtResource("10_6xvgv")
+
 [sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_vm72l"]
-clip_count = 7
+clip_count = 8
 clip_0/name = &"Ambience"
 clip_0/stream = SubResource("AudioStreamPlaylist_bxfb1")
 clip_0/auto_advance = 0
@@ -104,6 +110,9 @@ clip_5/auto_advance = 0
 clip_6/name = &"WifeRevealed"
 clip_6/stream = SubResource("AudioStreamPlaylist_g24l8")
 clip_6/auto_advance = 0
+clip_7/name = &"EndingTheme"
+clip_7/stream = SubResource("AudioStreamPlaylist_27v5i")
+clip_7/auto_advance = 0
 initial_clip = 4
 _transitions = {
 Vector2i(0, 0): {
@@ -426,6 +435,9 @@ loop = true
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ukjcv"]
 size = Vector2(361.33496, 611)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fnkle"]
+size = Vector2(212.05066, 1106.9048)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jb3kc"]
 shader = ExtResource("22_mg4q0")
 shader_parameter/lod = 1.7620001
@@ -676,6 +688,17 @@ scale = Vector2(3.06, 1)
 shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 
+[node name="dialogue_trigger" type="Area2D" parent="car1" unique_id=278788650]
+position = Vector2(4300, 0)
+scale = Vector2(2.3, 1)
+script = ExtResource("17_wr3wg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="car1/dialogue_trigger" unique_id=26156281]
+position = Vector2(-2415.7366, 95.119125)
+scale = Vector2(1.245, 1)
+shape = SubResource("RectangleShape2D_fnkle")
+debug_color = Color(0.9853243, 0, 0.31460604, 0.41960785)
+
 [node name="car_door0" type="Node2D" parent="." unique_id=1666353116]
 z_index = -2
 position = Vector2(-671.33984, 4)
@@ -721,6 +744,17 @@ scale = Vector2(1.245, 1)
 shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 
+[node name="dialogue_trigger" type="Area2D" parent="car2" unique_id=1990792644]
+position = Vector2(4200, 0)
+scale = Vector2(2.3, 1)
+script = ExtResource("17_wr3wg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="car2/dialogue_trigger" unique_id=1631747415]
+position = Vector2(-2415.7366, 95.119125)
+scale = Vector2(1.245, 1)
+shape = SubResource("RectangleShape2D_fnkle")
+debug_color = Color(0.9853243, 0, 0.31460604, 0.41960785)
+
 [node name="car_door2" type="Node2D" parent="." unique_id=1365764684]
 z_index = -2
 position = Vector2(2142.585, 4)
@@ -765,6 +799,17 @@ position = Vector2(-173.31445, 18.570984)
 scale = Vector2(3.3899999, 0.99999994)
 shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
+
+[node name="dialogue_trigger" type="Area2D" parent="car3" unique_id=1235736922]
+position = Vector2(4300, 0)
+scale = Vector2(2.3, 1)
+script = ExtResource("17_wr3wg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="car3/dialogue_trigger" unique_id=1633863478]
+position = Vector2(-2415.7366, 95.119125)
+scale = Vector2(1.245, 1)
+shape = SubResource("RectangleShape2D_fnkle")
+debug_color = Color(0.9853243, 0, 0.31460604, 0.41960785)
 
 [node name="car_door4" type="Node2D" parent="." unique_id=673478432]
 z_index = -2
@@ -1053,16 +1098,19 @@ locked = true
 [connection signal="body_entered" from="locked_door/door_trigger1" to="locked_door" method="_on_door_trigger_1_body_entered"]
 [connection signal="body_exited" from="locked_door/door_trigger1" to="locked_door" method="_on_door_trigger_1_body_exited"]
 [connection signal="body_entered" from="car1/music_trigger" to="car1/music_trigger" method="_on_body_entered"]
+[connection signal="body_entered" from="car1/dialogue_trigger" to="car1/dialogue_trigger" method="_on_body_entered"]
 [connection signal="body_entered" from="car_door0/door_trigger2" to="car_door0" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door0/door_trigger2" to="car_door0" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="car_door1/door_trigger2" to="car_door1" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door1/door_trigger2" to="car_door1" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="car2/music_trigger" to="car2/music_trigger" method="_on_body_entered"]
+[connection signal="body_entered" from="car2/dialogue_trigger" to="car2/dialogue_trigger" method="_on_body_entered"]
 [connection signal="body_entered" from="car_door2/door_trigger2" to="car_door2" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door2/door_trigger2" to="car_door2" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="car_door3/door_trigger2" to="car_door3" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door3/door_trigger2" to="car_door3" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="car3/music_trigger" to="car3/music_trigger" method="_on_body_entered"]
+[connection signal="body_entered" from="car3/dialogue_trigger" to="car3/dialogue_trigger" method="_on_body_entered"]
 [connection signal="body_entered" from="car_door4/door_trigger2" to="car_door4" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door4/door_trigger2" to="car_door4" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="car_door5/door_trigger2" to="car_door5" method="_on_door_trigger_2_body_entered"]

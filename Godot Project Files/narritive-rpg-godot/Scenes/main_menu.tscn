@@ -6,7 +6,10 @@
 [ext_resource type="Script" uid="uid://ckk4rjr1eg0j0" path="res://scripts/audio_control.gd" id="4_ce3w2"]
 [ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="4_yhxw7"]
 [ext_resource type="Texture2D" uid="uid://d4bj6w8ek7v5n" path="res://art/temporary_art/musicplaceholder.png" id="5_opfnp"]
+[ext_resource type="PackedScene" uid="uid://dql3cm83fuxlv" path="res://dialogue/components/all_aboard.tscn" id="5_vr1f0"]
 [ext_resource type="Texture2D" uid="uid://dyx2yn2aysc8" path="res://art/temporary_art/soundplaceholder.svg" id="6_cp0ys"]
+[ext_resource type="PackedScene" uid="uid://dmmx0b6chpe7" path="res://dialogue/components/options.tscn" id="6_t1dhk"]
+[ext_resource type="PackedScene" uid="uid://box8ypxoq0h8k" path="res://dialogue/components/die.tscn" id="7_5egv6"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jb3kc"]
 texture = ExtResource("2_rtw2f")
@@ -47,6 +50,67 @@ thickness = 6
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sl8mc"]
 texture = ExtResource("6_cp0ys")
 
+[sub_resource type="Animation" id="Animation_yhxw7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(274, 120)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../title_placeholder:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_trj04"]
+resource_name = "train_move"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.76666665, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(274, 120), Vector2(268, 120), Vector2(274, 120), Vector2(280, 120), Vector2(274, 120)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../title_placeholder:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.59607846), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_16hvj"]
+_data = {
+&"RESET": SubResource("Animation_yhxw7"),
+&"train_move": SubResource("Animation_trj04")
+}
+
 [node name="MainMenu" type="Control" unique_id=808583762]
 layout_mode = 3
 anchors_preset = 15
@@ -81,9 +145,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+offset_left = -249.0
+offset_top = 9.0
+offset_right = 249.0
+offset_bottom = 76.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/shadow_offset_x = 3
@@ -100,38 +165,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -243.625
-offset_top = -74.0
-offset_right = 243.625
-offset_bottom = 295.00043
+offset_left = -93.09
+offset_top = -125.0
+offset_right = 94.91211
+offset_bottom = 322.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 48
+theme_override_constants/separation = 9
+alignment = 1
 
-[node name="start_btn" type="Button" parent="MainButtons" unique_id=2040528576]
-modulate = Color(0.097581215, 0.9999998, 0.9746606, 1)
-self_modulate = Color(0.31044284, 0.9999998, 0.8948056, 1)
+[node name="begin" parent="MainButtons" unique_id=1942720249 instance=ExtResource("5_vr1f0")]
+custom_minimum_size = Vector2(125.333, 100)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 60
-text = "Begin"
+stretch_mode = 4
 
-[node name="options_btn" type="Button" parent="MainButtons" unique_id=1516990328]
-modulate = Color(0.9949692, 0.8571118, 0, 1)
-self_modulate = Color(1, 0.96939284, 0.40240803, 1)
+[node name="options" parent="MainButtons" unique_id=998683915 instance=ExtResource("6_t1dhk")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 60
-text = "Options"
 
-[node name="quit_btn" type="Button" parent="MainButtons" unique_id=344619179]
-modulate = Color(1, 0.35053936, 0.3439357, 1)
-self_modulate = Color(0.69865614, 0, 0.032367352, 1)
+[node name="die" parent="MainButtons" unique_id=87281751 instance=ExtResource("7_5egv6")]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(0.9691369, 0.9691369, 0.969137, 1)
-theme_override_font_sizes/font_size = 60
-text = "Die"
 
 [node name="OptionsMenu" type="Panel" parent="." unique_id=81722360]
 layout_mode = 1
@@ -239,9 +291,13 @@ offset_right = 183.5
 offset_bottom = 296.5
 theme_override_styles/panel = SubResource("StyleBoxTexture_sl8mc")
 
-[connection signal="pressed" from="MainButtons/start_btn" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="MainButtons/options_btn" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="MainButtons/quit_btn" to="." method="_on_quit_pressed"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1559514760]
+root_node = NodePath("../TextureRect")
+libraries/ = SubResource("AnimationLibrary_16hvj")
+
+[connection signal="pressed" from="MainButtons/begin" to="." method="_on_begin_pressed"]
+[connection signal="pressed" from="MainButtons/options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MainButtons/die" to="." method="_on_die_pressed"]
 [connection signal="pressed" from="OptionsMenu/back_btn" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="OptionsMenu/music_slider" to="OptionsMenu/music_slider" method="_on_value_changed"]
 [connection signal="value_changed" from="OptionsMenu/sound_slider" to="OptionsMenu/sound_slider" method="_on_value_changed"]
