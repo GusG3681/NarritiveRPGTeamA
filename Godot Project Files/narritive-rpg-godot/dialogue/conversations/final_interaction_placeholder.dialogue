@@ -1,0 +1,142 @@
+~ start
+if not Global.has_entered_final_car:
+	PC: What happened to the train?
+	
+	IA: We are approaching the end of the line. The last stop.
+	IA: For any who wish to disembark...they must prove why they deserve to escape their fate.
+	
+	PC: I've had enough of you taunting me. Why don't you show yourself?
+	
+	IA: Whyever would I need to do that? You already know my visage well.
+	
+	PC: I don't suppose there are any memories lying around to give me a clue.
+	
+	IA: You have recovered all of the memories you need.
+	
+	PC: Then let me off of this train!
+	
+	IA: Not so fast. You have a one way ticket to hell. 
+	IA: To turn around and return to the land of the living, you must repent.
+	
+	PC: Repent? I can do that. Of course I can do that!
+	
+	IA: Then prove it.
+	IA: Who is Maricela?
+	- Daughter
+		PC: The name sounds familiar. Is that my daughter's name?
+		IA: Aren't you a model father and husband, forgetting the names of your daughter and your WIFE.
+	- Wife
+		PC: That's my wife. How could I forget?
+		IA: Yet, even before your near-death induced amnesia, you were always so forgetful.
+		$> Global.redemption_progress += 1
+	- Son
+		PC: The name sounds familiar. Is that my son's name?
+		IA: Aren't you a model father and husband, forgetting the names of your son and your WIFE.
+		IA: Why would you even name your son Maricela?
+	- Nobody
+		PC: That's a trick question. I don't know anyone named Maricela.
+		IA: Aren't you a model husband, forgetting the name of your own WIFE.
+	
+	IA: Next question.
+	IA: What about Maricela did you forget?
+	- Birthday
+		PC: I don't know. Was it her birthday? These things come and go so quickly nowadays.
+		IA: Perhaps you forgot that as well. But that wasn't what broke her heart.
+	- Funeral
+		PC: I didn't miss her funeral did I? I don't remember her being dead.
+		IA: The Maricela on this train is merely a visage from your memory. 
+		IA: She is neither dying nor dead.
+	- Anniversary
+		PC: I remember. I had work on our anniversary.
+		PC: Then, after work...I suppose it just slipped my mind.
+		PC: Not that a sorry excuse like that makes up for it.
+		IA: Our vices have a way of interfering with our lives.
+		$> Global.redemption_progress += 1
+	
+	IA: Next question.
+	IA: What indulgence caused you to forget?
+	- Alcohol
+		PC: I was out drinking, like any other day of the week.
+		PC: Not even the social kind. I drank alone.
+		PC: As if I didn't have someone to vent my problems to...
+		IA: Because she didn't approve of your drinking, you tried to hide it from her.
+		$> Global.redemption_progress += 1
+	- Drugs
+		PC: I don't remember doing any drugs, but I must have forgotten.
+		IA: You're still holding onto an alcohol bottle.
+	- Affair
+		PC: She never new about the affair. ...At least, I don't think so.
+		IA: Remarkably that wasn't your greatest vice.
+
+	PC: Maricela, darling, I'm so sorry. 
+	PC: In spite of everything I did to you, you stayed with me for so long.
+	
+	IA: Aren't you forgetting something else?
+	
+	PC: ...I know.
+	- Divorce
+	PC: I...suppose...it's what's best for the family.
+
+	IA: Next question.
+	IA: Your daughter...what was her name?
+	- Arline
+		PC: Look, I know her name. It's Arline.
+		IA: So confident. Alas, it's Arlene.
+		IA: To think her own father wouldn't know the spelling.
+	- Arlene
+		PC: 
+		$> Global.redemption_progress += 1
+	- Arlynn
+		PC: Look, I know her name. It's Arlynn.
+		IA: So confident. Alas, it's Arlene.
+		IA: To think her own father would be so far off.
+	
+	IA: Next question.
+	IA: What activity was it that you did with your daughter?
+	- Read
+		PC: I read her that story she loved. I used to read it over and over.
+		IA: Indeed. It was some of the only time you spent with your daughter.
+		IA: It was her favorite part of any day. That is until...
+		$> Global.redemption_progress += 1
+	- Play
+		PC: I imagine I played with her. Isn't that what you're supposed to do with kids?
+		IA: You worked during the day, and never made any time to play with her.
+		IA: At night, you used to read to her before...
+	- Nothing
+		PC: I don't really see much of her these days.
+		IA: Think further back. You used to read with your daughter before...
+	
+	IA: Next question.
+	IA: What was it that Arlene discovered?
+	- My alcoholism
+		PC: I suppose, even back then, it was no secret that I was always drinking.
+		IA: Yes, but Arlene was too young to understand your addiction.
+	- Teen angst
+		PC: She sure discovered how to be an angsty teen. I'll tell you that much.
+		IA: That doesn't explain the root cause. 
+	- My affair
+		PC: The affair. I already told her I ended it.
+		IA: That doesn't matter. A single mistake by a parent can scare a child forever.
+		IA: The more signifcant the mistake...the more traumatized that child becomes.
+		$> Global.redemption_progress += 1
+	
+	PC: You're right. Arlene. 
+	PC: I always blamed you for how you changed.
+	PC: But it was my mistakes that led to this.
+	
+	IA: And that same fate will befall your very impressionable young son.
+	IA: I expect you know why.
+	- Neglect
+		PC: It's because I neglected him. I see it now.
+		PC: He was always trying to get my attention
+	- Hatred
+	- Poverty
+else:
+	IA: You ready to choose now?
+- LIVE
+	IA: you wive...
+- DIE
+	IA: you die...
+- (leave)
+	IA: shut the hell up, literally can't 360 noscope to save your life...
+=> END

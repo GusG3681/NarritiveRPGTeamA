@@ -1,9 +1,11 @@
 ~ start
 if Global.son_dialogue_progress == 0:
-	S: Woah! Who are you? You're really tall...
+	S: Woah! Who are you?
 	
 	PC: Alright, who lost their kid?
 	PC: (This train is insane…)
+	
+	S: Um… hello, Mister. Do you know where Papa is?”
 	
 	PC: (I don’t have time for this.)
 	PC: No, kid, I don’t.
@@ -16,6 +18,8 @@ if Global.son_dialogue_progress == 1:
 	~ continue
 	if Global.has_messy_music_sheet == true:
 		$> Inventory.mark_item_used("Messy Music Sheet")
+		PC: Is this yours?
+		
 		S: *Gasps* You found my song! Yay!
 
 		PC: You mean this piece of-
@@ -26,20 +30,46 @@ if Global.son_dialogue_progress == 1:
 
 		PC: (At this rate, he should keep his talent hidden. Now that would be a proper gift to the world.)
 
-		S: -and even though he is super busy all the time I know he cares because he got me a xylophone and-
+		S: -and even though he is super busy all the time I know he cares.
+
+		$> Global.fade_in()
+		$> Global.show_memorabilia('messy_music_sheet')
+		
+		PC: I'm home!
+		PC: What is that infernal racket?!
+		
+		W: I told you already. Don't you remember? The whole class is learning to play an instrument.
+		
+		PC: That's an instrument?
+		PC: I've heard jackhammers that were less torture on the ears.
+		
+		S: You're home! Look! Look!
+		S: I can read the weird letters on the music sheet.
+		
+		PC: Yes, yes. That's very impressive. Arlene, fetch me a beer from the fridge.
+		
+		D: Get it yourself.
+		
+		PC: Don't use that tone with me!
+		
+		W: Honey, I think it's best that you go outside.
+		
+		S: You're going already? But you only just got back.
+		
+		W: You can show...that man...what you've learned when he comes to the...
+		
+		$> Global.hide_memorabilia()
+		$> Global.fade_out()
+		
+		PC: (That can't be it! Comes to the what? And what instrument was I talking about?)
+		
+		S: I can play you the song I learned.
+		S: Just let me get my...
 		S: Wait. I don’t have my xylophone. Mister, could you please please please get me one with a cherry on top?
 
 		PC: If it means you’ll be quiet again, then fine.
 
 		S: Woohooo!
-
-		$> Global.fade_in()
-		$> Global.show_memorabilia('messy_music_sheet')
-		
-		PC: WE NEED LINES HERE FOR A FLASHBACK
-
-		$> Global.hide_memorabilia()
-		$> Global.fade_out()
 		
 		$> Global.son_dialogue_progress = 2
 		=> END
@@ -65,9 +95,9 @@ if Global.son_dialogue_progress == 2:
 		PC: (Haven’t I heard this before? Not all of it is familiar, but this melody…)
 		PC: (It must have been what my wife recorded at his recital. The one I missed because I had to work overtime.)
 		PC: (Or was I drinking? I can’t remember. Probably drinking in that case.) 
-		PC: (This song sounds just as bad as my first time hearing it, at least the first few seconds I bothered listening to before losing interest. 
+		PC: (This song sounds just as bad as my first time hearing it, at least the first few seconds I bothered listening to before losing interest.) 
 		PC: (Is that my fault for not getting a better instrument? He should be grateful that he has one at all.) 
-		PC: (Or does it suck because I wasn't there for him to teach him a lesson? Forget it, forget everything. 
+		PC: (Or does it suck because I wasn't there for him to teach him a lesson? Forget it, forget everything.) 
 		#No one listens to what I have to say anyway.)
 		PC: (Yes. Forget it all. But still… he exists, and I’m fading. In that case, forget me.)
 		PC: (But what if…)

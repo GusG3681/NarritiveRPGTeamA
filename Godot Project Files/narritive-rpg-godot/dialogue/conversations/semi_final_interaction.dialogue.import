@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://8qrjqqq2e5jm"
+path="res://.godot/imported/semi_final_interaction.dialogue-0caf9265691fa37965eb5f76793a90ff.tres"
+
+[deps]
+
+source_file="res://dialogue/conversations/semi_final_interaction.dialogue"
+dest_files=["res://.godot/imported/semi_final_interaction.dialogue-0caf9265691fa37965eb5f76793a90ff.tres"]
+
+[params]
+
+defaults=true
