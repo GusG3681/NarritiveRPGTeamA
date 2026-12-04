@@ -1,19 +1,149 @@
 ~ start
-if not Global.has_entered_final_car:
-	PC: What is this?
-	IA: Last stop!!!!!
-	IA: SOMETHING ELSE FUNNY
-	PC: Aw hell nah intercom, you tweaking...
-	IA: NAHHHHHHH!!!!
-	IA: I AM NOT THE ONE OF THE TWEAKER
-	IA: you must make your final choice my bretheren:
-	IA: Choose...
-else:
-	IA: You ready to choose now?
-- LIVE
-	IA: you wive...
-- DIE
-	IA: you die...
-- (leave)
-	IA: shut the hell up, literally can't 360 noscope to save your life...
+PC: You’re…!
+
+IA: Surprised?
+IA: I will say, I didn’t expect someone as spineless as you to actually do it. 
+IA: The easy way out was right in front of you, and now of all times…you didn’t choose it. 
+
+IA: Whatever, it’s just a little fluke, right?
+
+PC: You look like me. 
+
+IA: That’s because I am you. 
+IA: All the worst parts, the ones that know everything about you and what you did. 
+
+IA: How could you ever hope to redeem yourself? 
+IA: Even I know there’s no way out. 
+
+PC: I know that I did bad things in the past. 
+PC: I was careless, and I still can’t see the way forward clearly. 
+
+PC: But…
+
+IA: But what? 
+IA: I don’t care. 
+
+IA: I bet you didn’t even care when your darling wife called your name while you were black out drunk. 
+IA: Not even a care for her feelings, huh? 
+
+IA: What came out of these cascading emotions, I wonder? 
+IA: Do you even know? 
+
+PC: It was…
+- Anniversary gift
+	IA: Still blackout drunk, aren’t you.
+	=> bad_ending
+- Divorce papers
+	IA: I…
+	IA: It hurts doesn’t it?
+- Bottle of whiskey 
+	IA: Still blackout drunk, aren’t you. 
+	=> bad_ending
+
+PC: It’s a sign, I need to change. 
+PC: These papers, they’re unsigned. 
+PC: She still believes in me, deep down.
+PC: Because she knew the kind of person I used to be…
+
+IA: I’m sure that’s what you believe. 
+IA: But it’s really a sign of an end that you don’t want to see. 
+
+IA: Now, how about your daughter?
+IA: You sure used to have something special. 
+IA: But clearly that was all of a facade. 
+
+IA: What facsimile did you dance before bed, again? 
+
+PC: I…
+- Read a story
+	IA: She…
+	IA: She still has a burning hatred for you. 
+	IA: Your sins aren’t so easily escaped because you know the adventurers of Sir Woodsworth. 
+- Sang a lullaby
+	IA: Pathetic. 
+	=> bad_ending
+- Combed her hair
+	IA: Pathetic. 
+	=> bad_ending
+
+PC: I know I can’t fix the past. And we can’t go back to it either.  
+PC: And the journey would be hard. 
+PC: But, if I can at least try, maybe this figurine can be left behind. 
+
+IA: Fruitless metaphors. 
+IA: An idiotic thought for idiotic people. 
+
+IA: And here we have him, your darling son?
+IA: What’s his name again? Do you even know? 
+
+PC: I do now. 
+
+IA: But you didn’t then. 
+IA: What was it that you forgot? 
+
+PC: His…
+- Birthday
+	IA: You have no idea what you’re doing. 
+	=> bad_ending
+- Playdate
+	IA: You have no idea what you’re doing. 
+	=> bad_ending
+- Concert
+	IA: You…
+	IA: Even if you remember it now, it doesn’t matter. 
+	IA: You still didn’t go, you still weren’t there.
+	
+PC: And I’ll be there now. 
+
+PC: The freedom I used to have…I’ll sacrifice it. 
+PC: For the ones that rely on me now. 
+
+IA: I don’t believe you. 
+IA: I don’t…
+
+PC: …I don’t completely understand, but one thing is clear.
+
+PC: I never wanted to be a father. 
+PC: But I’m going to have to be one now. 
+
+IA: …you really want to change. 
+IA: Redemption, I don’t believe in it. 
+IA: It’s a foolish idea for foolish people. 
+
+PC: But second chances. 
+PC: You believe in them. Somewhere inside of you. 
+PC: Because I’m you. 
+
+IA: And you’re me. 
+IA: …very well.
+IA: Take the exit behind me.
+
+PC: Aren’t we at the end of the line?
+
+IA: You’re silly as always. 
+IA: There is no end of the line. Only the end of yours. 
+IA: I am the exit, the key, and I suppose you just found it. 
+
+IA: And I sincerely hope, for both of our sakes. 
+IA: You don’t take it for granted. 
+
+PC: I’ll try my best. 
+
+IA: Goodbye, Isko.
+=> END
+
+~ bad_ending
+
+IA: As I thought, you really don’t want to be better. 
+IA: You sicken me. 
+
+PC: Wait!
+
+IA: I’ve waited long enough. 
+IA: Oh? And look at that. We’re at our last stop. 
+
+IA: Thank you dear passenger for riding Death’s Transit!
+IA: We hope you rot in hell. 
+
+PC: …
 => END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://d0rivl13a3fkp"
+path="res://.godot/imported/final_interaction_placeholder.dialogue-5ffb66f598446967047436a232cadc01.tres"
+
+[deps]
+
+source_file="res://dialogue/conversations/final_interaction_placeholder.dialogue"
+dest_files=["res://.godot/imported/final_interaction_placeholder.dialogue-5ffb66f598446967047436a232cadc01.tres"]
+
+[params]
+
+defaults=true
