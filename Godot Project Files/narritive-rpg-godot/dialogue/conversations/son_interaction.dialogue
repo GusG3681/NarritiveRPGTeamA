@@ -34,7 +34,7 @@ if Global.son_dialogue_progress == 1:
 
 		#Flashback
 		#$> Global.fade_in()
-		#$> Global.show_memorabilia(messy_music_sheet)
+		#$> Global.show_memorabilia('messy_music_sheet')
 
 		#$> Global.hide_memorabilia()
 		#$> Global.fade_out()
@@ -58,7 +58,7 @@ if Global.son_dialogue_progress == 2:
 
 		#Flashback
 		$> Global.fade_in()
-		$> Global.show_memorabilia(xylophone)
+		$> Global.show_memorabilia('xylophone')
 		
 		PC: (Haven’t I heard this before? Not all of it is familiar, but this melody…)
 		PC: (It must have been what my wife recorded at his recital. The one I missed because I had to work overtime.)
@@ -97,7 +97,7 @@ if Global.son_dialogue_progress == 2:
 
 		GAME: {{Global.obtain_line}} School Pamphlet.
 		$> Global.has_school_pamphlet = true
-		$> Inventory.add_item(school_pamphlet)
+		$> Inventory.add_item('school_pamphlet')
 		
 		$> Global.son_identity_revealed = true
 		$> Global.reveal_charcter("Son")
