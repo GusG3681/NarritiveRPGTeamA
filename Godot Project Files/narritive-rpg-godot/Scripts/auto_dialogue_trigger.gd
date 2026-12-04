@@ -3,6 +3,7 @@ extends Area2D
 var enter_wife_car: DialogueResource = preload("res://dialogue/conversations/enter_wife_car.dialogue")
 var enter_daughter_car: DialogueResource = preload("res://dialogue/conversations/daughter_car_intro.dialogue")
 var enter_son_car: DialogueResource = preload("res://dialogue/conversations/enter_son_car.dialogue")
+var enter_final_car: DialogueResource = preload("res://dialogue/conversations/final_interaction.dialogue")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,8 +30,10 @@ func _update_car() -> void:
 			get_tree().current_scene.call_dialogue(enter_son_car)
 	elif str(get_node("..")).begins_with("front_car"):
 		pass
-	elif str(get_node("..")).begins_with("back"):
-		pass
+	elif str(get_node("..")).begins_with("backcar"):
+		get_tree().current_scene.call_dialogue(enter_final_car)
+		if not Global.has_entered_final_car:
+			Global.has_entered_final_car = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group('player'):

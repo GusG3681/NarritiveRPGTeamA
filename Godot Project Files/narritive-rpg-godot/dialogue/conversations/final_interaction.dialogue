@@ -1,0 +1,19 @@
+~ start
+if not Global.has_entered_final_car:
+	PC: What is this?
+	IA: Last stop!!!!!
+	IA: SOMETHING ELSE FUNNY
+	PC: Aw hell nah intercom, you tweaking...
+	IA: NAHHHHHHH!!!!
+	IA: I AM NOT THE ONE OF THE TWEAKER
+	IA: you must make your final choice my bretheren:
+	IA: Choose...
+else:
+	IA: You ready to choose now?
+- LIVE
+	IA: you wive...
+- DIE
+	IA: you die...
+- (leave)
+	IA: shut the hell up, literally can't 360 noscope to save your life...
+=> END

@@ -12,7 +12,7 @@ func _get_target_x() -> float:
 	var half_screen := get_viewport_rect().size.x / 2.0 / zoom.x
 	var target: float = mainChar.position.x
 	for door in get_tree().get_nodes_in_group("doors"):
-		if not door.is_locked():
+		if not door.is_locked() or not true:
 			continue
 		if door.global_position.x < mainChar.global_position.x:
 			continue

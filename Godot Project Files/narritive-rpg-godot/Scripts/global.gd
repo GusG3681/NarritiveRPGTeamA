@@ -36,6 +36,9 @@ var has_school_pamphlet: bool = false
 var son_dialogue_progress: int = 0
 var son_identity_revealed: bool = false 
 
+#final car checks
+var has_entered_final_car: bool = false
+
 # door unlocks
 var daughter_car_locked: bool = true # Whether or not the player can open the door at the right end of the wife car and move on to the daughter car
 var angel_car_locked: bool = true # Whether the player can unlcoked the door to the first car, where the intercom angel is
