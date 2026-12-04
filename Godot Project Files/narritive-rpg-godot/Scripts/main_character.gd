@@ -8,17 +8,43 @@ var flipMode = 0
 
 var can_move = true
 
+var playingMoveAnimation = false
+
 var standScale = Vector2(0.18, 0.18)
 var walkScale = Vector2(0.26, 0.26)
 
 func stop_walking() -> void:
-	$AnimatedSprite2D.play("Stand")
-	$AnimatedSprite2D.scale = standScale
+	if not playingMoveAnimation:
+		$AnimatedSprite2D.play("Stand")
+		$AnimatedSprite2D.scale = standScale
+
+func move_to(x) -> void:
+	playingMoveAnimation = true
+	$AnimatedSprite2D.play("Walk")
+	$AnimatedSprite2D.scale = walkScale
+	#flips to walk back
+	if flip == 1:
+		flip = 0
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+	while position.x > x:
+		velocity.x = -SPEED
+		await get_tree().create_timer(0.0).timeout
+	velocity = Vector2(0, 0)
+	#flips to face npc
+	if flip == 0:
+		flip = 1
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+	playingMoveAnimation = false
+	stop_walking()
 
 func _physics_process(delta: float) -> void:
-	if not can_move:
+	
+	if playingMoveAnimation or not can_move:
+		move_and_slide()
 		return
+	
 	velocity = Vector2(0, 0)
+	
 	if Input.is_action_pressed("Left"):
 		velocity.x -= 1
 	if Input.is_action_pressed("Right"):
@@ -50,3 +76,4 @@ func _physics_process(delta: float) -> void:
 		$AnimatedSprite2D.play("Walk")
 		$AnimatedSprite2D.scale = walkScale
 	move_and_slide()
+	velocity = Vector2(0, 0)

@@ -18,6 +18,8 @@ extends Node2D
 @onready var interaction_text: TextureRect = $TextureRect
 @onready var scribble_image = $ScribbleImage
 
+@onready var player = $"../MainCharacter"
+
 
 var game: Node2D
 
@@ -98,7 +100,8 @@ func interact() -> void:
 	await get_tree().create_timer(.1).timeout
 	if game.has_method("call_dialogue"):
 		game.call_dialogue(dialogue_resource)
-		
+		player.can_move = false
+		player.move_to(position.x)
 	
 
 func get_game() -> Node2D:
