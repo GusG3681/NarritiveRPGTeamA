@@ -12,12 +12,12 @@
 [ext_resource type="AudioStream" uid="uid://dr61pjokityyn" path="res://Music/NRPGAmbiance.wav" id="7_f3c8l"]
 [ext_resource type="AudioStream" uid="uid://dqnw3808cpry" path="res://Music/WifeThemeHidden.wav" id="8_6a4tp"]
 [ext_resource type="Texture2D" uid="uid://cwsdjr7pjckha" path="res://art/SubwayBackgroundTemplate_Wife.png" id="8_ssvqc"]
-[ext_resource type="PackedScene" uid="uid://h1gtmgwfpjuv" path="res://Scenes/npc.tscn" id="9_0tnpc"]
+[ext_resource type="PackedScene" uid="uid://h1gtmgwfpjuv" path="res://scenes/npc.tscn" id="9_0tnpc"]
 [ext_resource type="AudioStream" uid="uid://bgvhn46lnpfy6" path="res://Music/WifeThemeRevealed.wav" id="9_631el"]
 [ext_resource type="AudioStream" uid="uid://4ten768f254h" path="res://art/EndingTheme.wav" id="10_6xvgv"]
 [ext_resource type="Texture2D" uid="uid://c0ggr2kahn0jx" path="res://art/FinalCarBackground.png" id="10_ca42v"]
 [ext_resource type="AudioStream" uid="uid://dbeit30j24jy2" path="res://Music/glitch9_dialogue_sfx.wav" id="10_vs120"]
-[ext_resource type="PackedScene" uid="uid://canuk851uyopb" path="res://Scenes/memory.tscn" id="10_vtaks"]
+[ext_resource type="PackedScene" uid="uid://canuk851uyopb" path="res://scenes/memory.tscn" id="10_vtaks"]
 [ext_resource type="AudioStream" uid="uid://wk3a2chhyk4c" path="res://Music/glitch8_interaction_sfx.wav" id="11_v2cs8"]
 [ext_resource type="Texture2D" uid="uid://btjv8bkguwsol" path="res://art/SubwayBackgroundTemplate_Son.png" id="12_264po"]
 [ext_resource type="Texture2D" uid="uid://b40fjdtw5song" path="res://art/SubwayBackgroundTemplate.png" id="12_o8ni1"]
@@ -25,12 +25,12 @@
 [ext_resource type="PackedScene" uid="uid://cdb2ac6v36glf" path="res://scenes/inventory_menu.tscn" id="17_ewbju"]
 [ext_resource type="Script" uid="uid://ke5jmrh6cu43" path="res://scripts/auto_dialogue_trigger.gd" id="17_wr3wg"]
 [ext_resource type="Texture2D" uid="uid://c58repa3ewvls" path="res://art/SubwayBackgroundTemplate_Daughter (1).png" id="18_i4re6"]
-[ext_resource type="PackedScene" uid="uid://cmt0ocaxrh3jr" path="res://Scenes/text_scroller_sign.tscn" id="20_1kice"]
+[ext_resource type="PackedScene" uid="uid://cmt0ocaxrh3jr" path="res://scenes/text_scroller_sign.tscn" id="20_1kice"]
 [ext_resource type="Resource" uid="uid://brhnaeaeo3w2u" path="res://dialogue/conversations/npc1_wife_car.dialogue" id="20_mucmn"]
-[ext_resource type="Script" uid="uid://cwxeat2qq788h" path="res://Scripts/pause_menu.gd" id="21_7t8sx"]
+[ext_resource type="Script" uid="uid://cwxeat2qq788h" path="res://scripts/pause_menu.gd" id="21_7t8sx"]
 [ext_resource type="Resource" uid="uid://dj7ec8t4e6mg8" path="res://dialogue/conversations/npc2_wife_car.dialogue" id="21_8m3t6"]
 [ext_resource type="Resource" uid="uid://qyqpmy715n6r" path="res://dialogue/conversations/npcs_wife_car.dialogue" id="22_ese38"]
-[ext_resource type="Shader" uid="uid://dr3rjw6uvakq3" path="res://Scenes/game.gdshader" id="22_mg4q0"]
+[ext_resource type="Shader" uid="uid://dr3rjw6uvakq3" path="res://scenes/game.gdshader" id="22_mg4q0"]
 [ext_resource type="Resource" uid="uid://dc20rfyqbqafk" path="res://dialogue/conversations/pick_up_wedding_ring.dialogue" id="24_8m3t6"]
 [ext_resource type="Resource" uid="uid://dnmdvkbo37t8k" path="res://dialogue/conversations/wife_interaction.dialogue" id="24_oeip8"]
 [ext_resource type="Texture2D" uid="uid://xymjef7g4isc" path="res://art/memorabilia_art/RingWife.png" id="26_0sl42"]
@@ -48,7 +48,7 @@
 [ext_resource type="Resource" uid="uid://bpun4twkngkph" path="res://dialogue/conversations/son_interaction.dialogue" id="35_htg8p"]
 [ext_resource type="Texture2D" uid="uid://wguryysk0l3n" path="res://art/daughternpc_coloreddraft.png" id="37_o8ni1"]
 [ext_resource type="Texture2D" uid="uid://t434da8vhaiu" path="res://art/memorabilia_art/MessyMusicSheet.png" id="39_titue"]
-[ext_resource type="PackedScene" uid="uid://151hebrw1wge" path="res://Scenes/moving_background.tscn" id="43_05nbr"]
+[ext_resource type="PackedScene" uid="uid://151hebrw1wge" path="res://scenes/moving_background.tscn" id="43_05nbr"]
 [ext_resource type="Texture2D" uid="uid://d2xwp2edt0usq" path="res://art/sonnpc_coloreddraft.png" id="44_3hbvx"]
 [ext_resource type="Texture2D" uid="uid://bwg7q5ftgri2x" path="res://art/WindowBackground_Wife.png" id="48_rm0al"]
 [ext_resource type="Texture2D" uid="uid://2k08vlv6gvt" path="res://art/WindowBackground_Daughter.png" id="49_i4re6"]
@@ -903,13 +903,13 @@ position = Vector2(-87, 88)
 dialogue_resource = ExtResource("22_ese38")
 
 [node name="Memory" parent="." unique_id=1269942407 instance=ExtResource("10_vtaks")]
-position = Vector2(-372, 340)
+position = Vector2(-381, 340)
 item_name = "wedding_ring"
 item_icon = ExtResource("26_0sl42")
 dialogue_resource = ExtResource("24_8m3t6")
 
 [node name="Wife" parent="." unique_id=2086425241 instance=ExtResource("9_0tnpc")]
-position = Vector2(830, 72)
+position = Vector2(976, 72)
 dialogue_resource = ExtResource("24_oeip8")
 important = true
 imageOffset = Vector2(0, 10)
@@ -918,15 +918,15 @@ NPCImageTexture = ExtResource("30_458eo")
 NPCImageScale = Vector2(0.112, 0.112)
 
 [node name="NPC3" parent="." unique_id=1367143998 instance=ExtResource("9_0tnpc")]
-position = Vector2(2273, 98)
+position = Vector2(2314, 98)
 dialogue_resource = ExtResource("26_f3c8l")
 
 [node name="NPC4" parent="." unique_id=1504877476 instance=ExtResource("9_0tnpc")]
-position = Vector2(2930, 87)
+position = Vector2(2975, 87)
 dialogue_resource = ExtResource("27_bu0y5")
 
 [node name="NPCS2" parent="." unique_id=1740819080 instance=ExtResource("9_0tnpc")]
-position = Vector2(2730, 81)
+position = Vector2(2703, 81)
 dialogue_resource = ExtResource("28_6a4tp")
 
 [node name="Memory2" parent="." unique_id=553025644 instance=ExtResource("10_vtaks")]
@@ -936,7 +936,7 @@ item_icon = ExtResource("33_32sfa")
 dialogue_resource = ExtResource("29_631el")
 
 [node name="Daughter" parent="." unique_id=429635010 instance=ExtResource("9_0tnpc")]
-position = Vector2(3230, 77)
+position = Vector2(3351, 77)
 dialogue_resource = ExtResource("30_vs120")
 important = true
 imageOffset = Vector2(0, 30)
@@ -944,25 +944,25 @@ scribbleOffset = Vector2(-30, -60)
 NPCImageTexture = ExtResource("37_o8ni1")
 
 [node name="NPC5" parent="." unique_id=1743498331 instance=ExtResource("9_0tnpc")]
-position = Vector2(5200, 86)
+position = Vector2(5102, 86)
 dialogue_resource = ExtResource("31_v2cs8")
 
 [node name="NPC6" parent="." unique_id=690323369 instance=ExtResource("9_0tnpc")]
-position = Vector2(4900, 90)
+position = Vector2(4683, 90)
 dialogue_resource = ExtResource("32_32sfa")
 
 [node name="NPCS3" parent="." unique_id=2098818630 instance=ExtResource("9_0tnpc")]
-position = Vector2(4700, 81)
+position = Vector2(4407, 81)
 dialogue_resource = ExtResource("33_titue")
 
 [node name="Memory3" parent="." unique_id=1917301180 instance=ExtResource("10_vtaks")]
-position = Vector2(4584, 359)
+position = Vector2(5509, 359)
 item_name = "messy_music_sheet"
 item_icon = ExtResource("39_titue")
 dialogue_resource = ExtResource("34_tt7mg")
 
 [node name="Son" parent="." unique_id=2059764563 instance=ExtResource("9_0tnpc")]
-position = Vector2(5500, 77)
+position = Vector2(5818, 77)
 dialogue_resource = ExtResource("35_htg8p")
 important = true
 imageOffset = Vector2(5, 35)
@@ -1074,7 +1074,7 @@ position = Vector2(-726, -155)
 image = ExtResource("48_rm0al")
 
 [node name="DaughterBackground" parent="." unique_id=1813861701 instance=ExtResource("43_05nbr")]
-position = Vector2(1725, -177.99997)
+position = Vector2(1727, -177.99997)
 image = ExtResource("49_i4re6")
 
 [node name="SonBackground" parent="." unique_id=36634202 instance=ExtResource("43_05nbr")]
