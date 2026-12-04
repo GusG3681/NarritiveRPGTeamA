@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://dy210x7tdcryu"]
 
-[ext_resource type="Script" uid="uid://bkbsstjekhp74" path="res://scripts/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://bkbsstjekhp74" path="res://Scripts/main_menu.gd" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://rq1n175dlgat" path="res://art/temporary_art/service_tunnel.png" id="2_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://nbvivh2ubpct" path="res://art/temporary_art/train_title.png" id="3_cp0ys"]
-[ext_resource type="Script" uid="uid://ckk4rjr1eg0j0" path="res://scripts/audio_control.gd" id="4_ce3w2"]
+[ext_resource type="Script" uid="uid://ckk4rjr1eg0j0" path="res://Scripts/audio_control.gd" id="4_ce3w2"]
 [ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="4_yhxw7"]
 [ext_resource type="Texture2D" uid="uid://d4bj6w8ek7v5n" path="res://art/temporary_art/musicplaceholder.png" id="5_opfnp"]
 [ext_resource type="PackedScene" uid="uid://dql3cm83fuxlv" path="res://dialogue/components/all_aboard.tscn" id="5_vr1f0"]
 [ext_resource type="Texture2D" uid="uid://dyx2yn2aysc8" path="res://art/temporary_art/soundplaceholder.svg" id="6_cp0ys"]
 [ext_resource type="PackedScene" uid="uid://dmmx0b6chpe7" path="res://dialogue/components/options.tscn" id="6_t1dhk"]
 [ext_resource type="PackedScene" uid="uid://box8ypxoq0h8k" path="res://dialogue/components/die.tscn" id="7_5egv6"]
+[ext_resource type="AudioStream" uid="uid://dr61pjokityyn" path="res://Music/NRPGAmbiance.wav" id="11_vr1f0"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jb3kc"]
 texture = ExtResource("2_rtw2f")
@@ -109,6 +110,26 @@ tracks/1/keys = {
 _data = {
 &"RESET": SubResource("Animation_yhxw7"),
 &"train_move": SubResource("Animation_trj04")
+}
+
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_ukjcv"]
+clip_count = 1
+clip_0/name = &"Ambiance"
+clip_0/stream = ExtResource("11_vr1f0")
+clip_0/auto_advance = 0
+_transitions = {
+Vector2i(-1, 0): {
+"fade_beats": 1.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 0
+},
+Vector2i(0, 0): {
+"fade_beats": 1.0,
+"fade_mode": 3,
+"from_time": 0,
+"to_time": 0
+}
 }
 
 [node name="MainMenu" type="Control" unique_id=808583762]
@@ -294,6 +315,11 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_sl8mc")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1559514760]
 root_node = NodePath("../TextureRect")
 libraries/ = SubResource("AnimationLibrary_16hvj")
+
+[node name="AmbianceMusic" type="AudioStreamPlayer" parent="." unique_id=356240804]
+stream = SubResource("AudioStreamInteractive_ukjcv")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="MainButtons/begin" to="." method="_on_begin_pressed"]
 [connection signal="pressed" from="MainButtons/options" to="." method="_on_options_pressed"]

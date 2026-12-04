@@ -47,5 +47,6 @@ func update_music():
 	# Safely fetch the music track or trigger an error if the car/state doesn't exist
 	if pick_music.has(current_car) and pick_music[current_car].has(car_npc_state):
 		current_car_music = pick_music[current_car][car_npc_state]
+	
 	bg_music_player.get_stream_playback().switch_to_clip_by_name(current_car_music)
 		
