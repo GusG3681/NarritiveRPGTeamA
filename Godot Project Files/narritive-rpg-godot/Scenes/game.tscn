@@ -448,6 +448,9 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_e3e5j"]
 gradient = SubResource("Gradient_7ixpq")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3e5j"]
+size = Vector2(663.22095, 920.8017)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jb3kc"]
 shader = ExtResource("22_mg4q0")
 shader_parameter/lod = 1.7620001
@@ -614,9 +617,11 @@ position = Vector2(-3373.52, 91)
 shape = SubResource("RectangleShape2D_rrgp0")
 
 [node name="right_wall_bound" type="StaticBody2D" parent="." unique_id=436206707]
+position = Vector2(-200, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="right_wall_bound" unique_id=1933022266]
 position = Vector2(7500, 53)
+scale = Vector2(5, 1)
 shape = SubResource("RectangleShape2D_rrgp0")
 
 [node name="lower_floor_bound" type="StaticBody2D" parent="." unique_id=1291528933]
@@ -864,7 +869,7 @@ script = ExtResource("4_ldgsr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="backcar/music_trigger" unique_id=1823763601]
 position = Vector2(302.30957, -9.307983)
-scale = Vector2(0.9999999, 0.99999946)
+scale = Vector2(1.5, 1)
 shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 
@@ -872,6 +877,14 @@ debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
 position = Vector2(-403.48553, 2.3841858e-05)
 scale = Vector2(2.7480469, 1077.2252)
 texture = SubResource("GradientTexture1D_e3e5j")
+
+[node name="dialogue_trigger" type="Area2D" parent="backcar" unique_id=1457166705]
+script = ExtResource("17_wr3wg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="backcar/dialogue_trigger" unique_id=1611971645]
+position = Vector2(64.56055, 74.986465)
+shape = SubResource("RectangleShape2D_e3e5j")
+debug_color = Color(0.94023716, 0.13784504, 0.5097882, 0.41960785)
 
 [node name="car_door6" type="Node2D" parent="." unique_id=1275310676]
 position = Vector2(7023.53, 4)
@@ -1078,7 +1091,7 @@ position = Vector2(1727, -177.99997)
 image = ExtResource("49_i4re6")
 
 [node name="SonBackground" parent="." unique_id=36634202 instance=ExtResource("43_05nbr")]
-position = Vector2(4193, -189)
+position = Vector2(4166, -189)
 image = ExtResource("50_pf7vy")
 
 [node name="0_moving_back" parent="." unique_id=1913846184 instance=ExtResource("43_05nbr")]
@@ -1134,6 +1147,7 @@ topCoverImage = ExtResource("57_n8ral")
 [connection signal="body_entered" from="car_door5/door_trigger2" to="car_door5" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door5/door_trigger2" to="car_door5" method="_on_door_trigger_2_body_exited"]
 [connection signal="body_entered" from="backcar/music_trigger" to="backcar/music_trigger" method="_on_body_entered"]
+[connection signal="body_entered" from="backcar/dialogue_trigger" to="backcar/dialogue_trigger" method="_on_body_entered"]
 [connection signal="body_entered" from="car_door6/door_trigger2" to="car_door6" method="_on_door_trigger_2_body_entered"]
 [connection signal="body_exited" from="car_door6/door_trigger2" to="car_door6" method="_on_door_trigger_2_body_exited"]
 [connection signal="pressed" from="CanvasLayer/PauseMenu/PauseContainer/PauseButtons/resume_btn" to="CanvasLayer/PauseMenu" method="_on_resume_btn_pressed"]

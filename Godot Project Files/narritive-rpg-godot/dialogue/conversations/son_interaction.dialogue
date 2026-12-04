@@ -1,6 +1,6 @@
 ~ start
 if Global.son_dialogue_progress == 0:
-	S: Woah! Who are you?
+	S: Woah! Who are you? You're really tall...
 	
 	PC: Alright, who lost their kid?
 	PC: (This train is insane…)
@@ -21,7 +21,8 @@ if Global.son_dialogue_progress == 1:
 		PC: You mean this piece of-
 
 		S: Thank you so so much, Mister! Can I play it for you as a gift?
-		S: Mama told me that I have a hidden talent for music and that my songs are a gift to the world and that she’s proud of me and that Papa should be too and-
+		S: Mama told me that I have a hidden talent for music and that my songs are a gift to the world...
+		S: and that she’s proud of me and that Papa should be too and-
 
 		PC: (At this rate, he should keep his talent hidden. Now that would be a proper gift to the world.)
 
@@ -32,13 +33,13 @@ if Global.son_dialogue_progress == 1:
 
 		S: Woohooo!
 
-		#Flashback
-		#$> Global.fade_in()
-		#$> Global.show_memorabilia('messy_music_sheet')
+		$> Global.fade_in()
+		$> Global.show_memorabilia('messy_music_sheet')
+		
+		PC: WE NEED LINES HERE FOR A FLASHBACK
 
-		#$> Global.hide_memorabilia()
-		#$> Global.fade_out()
-		#Flashback end
+		$> Global.hide_memorabilia()
+		$> Global.fade_out()
 		
 		$> Global.son_dialogue_progress = 2
 		=> END
@@ -46,6 +47,7 @@ if Global.son_dialogue_progress == 1:
 		S: Hi, Mister!
 
 		PC: (I don’t have time for this.)
+		PC: (There has to be something I'm missing...)
 		=> END
 if Global.son_dialogue_progress == 2:
 	if Global.has_xylophone == true:
@@ -65,7 +67,8 @@ if Global.son_dialogue_progress == 2:
 		PC: (Or was I drinking? I can’t remember. Probably drinking in that case.) 
 		PC: (This song sounds just as bad as my first time hearing it, at least the first few seconds I bothered listening to before losing interest. 
 		PC: (Is that my fault for not getting a better instrument? He should be grateful that he has one at all.) 
-		PC: (Or does it suck because I wasn't there for him to teach him a lesson? Forget it, forget everything. No one listens to what I have to say anyway.)
+		PC: (Or does it suck because I wasn't there for him to teach him a lesson? Forget it, forget everything. 
+		#No one listens to what I have to say anyway.)
 		PC: (Yes. Forget it all. But still… he exists, and I’m fading. In that case, forget me.)
 		PC: (But what if…)
 		
@@ -82,8 +85,10 @@ if Global.son_dialogue_progress == 2:
 		PC: Are you trying to torture me?! 
 		PC: Don’t you have anyone else to perform for?
 
-		S: Yeah! At school, I’m going to show this song to everyone and it’ll be awesome! I can’t wait to see Papa there too, even if I don’t know what he looks like very well. Mama said not to get my hopes up, but the last time I saw him, he made a pinky promise with me.
-		S: Mama said that he always breaks his promises, but he made a pinky promise with me, which is super special and means he won’t break it no matter what.
+		S: Yeah! At school, I’m going to show this song to everyone and it’ll be awesome! I can’t wait to see Papa there too, even if I don’t know what he looks like very well. 
+		S: Mama said not to get my hopes up, but the last time I saw him, he made a pinky promise with me.
+		S: Mama also said that he always breaks his promises...
+		S: But he made a pinky promise with me, which is super special and means he won’t break it no matter what.
 
 		PC: You know, I have an idea where your Papa might be.
 
@@ -91,7 +96,7 @@ if Global.son_dialogue_progress == 2:
 
 		PC: Yes. I can find him before your school performance starts. In fact, when does it start?
 
-		S: Next week. Here’s one of the handouts my teacher gave me for the concert. I gave one to Mama already, and since you can find Papa, you can have it!
+		S: Next week. This is a handout my teacher gave me for the concert. I gave one to Mama already, and since you can find Papa, you can have it!
 
 		PC: Great. How kind.
 
@@ -113,7 +118,9 @@ if Global.son_dialogue_progress == 2:
 		=> END
 	else:
 		S: Mister, could you please please please get me a xylophone. Pretty please with a cherry on top?
+		PC: (I guess I can't say no.)
 if Global.son_dialogue_progress == 3:
-	S: You know, Mister, you look a lot like my Papa. But he's way nicer than you are. You're funny though. Will you go to my performance if my Papa can't?
-	PC: Perhaps I will...
+	S: You know, Mister, you look a lot like my Papa. But he's way nicer than you are. 
+	S: You're funny though. Will you go to my performance if my Papa can't?
+	PC: I might be able to make it.
 => END
