@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://d4ba0p7821cyq" path="res://art/Door_cover.png" id="1_e8mo3"]
 [ext_resource type="Script" uid="uid://c66mt6uoa1otv" path="res://scripts/door_transition.gd" id="2_o6fx4"]
 [ext_resource type="Texture2D" uid="uid://djimxxt4coh4i" path="res://art/FullDoorImage.png" id="3_48ax3"]
-[ext_resource type="Texture2D" uid="uid://coe3p7exkt58m" path="res://art/DoorTop.png" id="5_lbivr"]
+[ext_resource type="Texture2D" uid="uid://bn07tguemaf0s" path="res://art/Car2-Car3-Transition.png" id="4_48ax3"]
 
 [sub_resource type="Animation" id="Animation_xt5r8"]
 length = 0.001
@@ -355,9 +355,8 @@ debug_color = Color(0.9173503, 7.296622e-05, 0.707847, 0.41960785)
 
 [node name="DoorTop" type="Sprite2D" parent="." unique_id=866565710]
 z_index = 2
-position = Vector2(0.2500074, 0.24997711)
-scale = Vector2(1.5694864, 1.5713245)
-texture = ExtResource("5_lbivr")
+position = Vector2(0.25, -31)
+texture = ExtResource("4_48ax3")
 
 [node name="background_top" type="Sprite2D" parent="." unique_id=766671963]
 z_index = -3

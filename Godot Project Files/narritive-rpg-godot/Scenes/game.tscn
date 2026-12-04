@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://flpjwrhuf2jt"]
 
-[ext_resource type="Script" uid="uid://br47ffimcneqi" path="res://Scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="Script" uid="uid://cdm5xj0mext56" path="res://Scripts/world_audio_manager.gd" id="2_85qyi"]
-[ext_resource type="PackedScene" uid="uid://ctbwwpa1v6vg2" path="res://Scenes/main_character.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://br47ffimcneqi" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://cdm5xj0mext56" path="res://scripts/world_audio_manager.gd" id="2_85qyi"]
+[ext_resource type="PackedScene" uid="uid://ctbwwpa1v6vg2" path="res://scenes/main_character.tscn" id="2_lnu2h"]
 [ext_resource type="AudioStream" uid="uid://dhavykc0vqhl5" path="res://Music/DaughterThemeHidden.wav" id="3_exi56"]
 [ext_resource type="AudioStream" uid="uid://c8h6fyejpn2kt" path="res://Music/DaughterThemeRevealed.wav" id="4_7t8sx"]
-[ext_resource type="Script" uid="uid://bnuisoccqvcit" path="res://Scripts/music_trigger.gd" id="4_ldgsr"]
+[ext_resource type="Script" uid="uid://bnuisoccqvcit" path="res://scripts/music_trigger.gd" id="4_ldgsr"]
 [ext_resource type="AudioStream" uid="uid://sn1c21iryukj" path="res://Music/ChildVoiced.wav" id="5_mg4q0"]
-[ext_resource type="Script" uid="uid://colu7hwbp1d6v" path="res://Scripts/car_door.gd" id="5_v158k"]
+[ext_resource type="Script" uid="uid://colu7hwbp1d6v" path="res://scripts/car_door.gd" id="5_v158k"]
 [ext_resource type="AudioStream" uid="uid://dcpwo7wjs4gca" path="res://Music/ChildInstrumental.wav" id="6_vm72l"]
 [ext_resource type="AudioStream" uid="uid://dr61pjokityyn" path="res://Music/NRPGAmbiance.wav" id="7_f3c8l"]
 [ext_resource type="AudioStream" uid="uid://dqnw3808cpry" path="res://Music/WifeThemeHidden.wav" id="8_6a4tp"]
@@ -21,9 +21,9 @@
 [ext_resource type="AudioStream" uid="uid://wk3a2chhyk4c" path="res://Music/glitch8_interaction_sfx.wav" id="11_v2cs8"]
 [ext_resource type="Texture2D" uid="uid://btjv8bkguwsol" path="res://art/SubwayBackgroundTemplate_Son.png" id="12_264po"]
 [ext_resource type="Texture2D" uid="uid://b40fjdtw5song" path="res://art/SubwayBackgroundTemplate.png" id="12_o8ni1"]
-[ext_resource type="Script" uid="uid://dio0ybgpmir2e" path="res://Scripts/main_camera.gd" id="15_ir15t"]
-[ext_resource type="PackedScene" uid="uid://cdb2ac6v36glf" path="res://Scenes/inventory_menu.tscn" id="17_ewbju"]
-[ext_resource type="Script" uid="uid://ke5jmrh6cu43" path="res://Scripts/auto_dialogue_trigger.gd" id="17_wr3wg"]
+[ext_resource type="Script" uid="uid://dio0ybgpmir2e" path="res://scripts/main_camera.gd" id="15_ir15t"]
+[ext_resource type="PackedScene" uid="uid://cdb2ac6v36glf" path="res://scenes/inventory_menu.tscn" id="17_ewbju"]
+[ext_resource type="Script" uid="uid://ke5jmrh6cu43" path="res://scripts/auto_dialogue_trigger.gd" id="17_wr3wg"]
 [ext_resource type="Texture2D" uid="uid://c58repa3ewvls" path="res://art/SubwayBackgroundTemplate_Daughter (1).png" id="18_i4re6"]
 [ext_resource type="PackedScene" uid="uid://cmt0ocaxrh3jr" path="res://scenes/text_scroller_sign.tscn" id="20_1kice"]
 [ext_resource type="Resource" uid="uid://brhnaeaeo3w2u" path="res://dialogue/conversations/npc1_wife_car.dialogue" id="20_mucmn"]
@@ -53,7 +53,10 @@
 [ext_resource type="Texture2D" uid="uid://bwg7q5ftgri2x" path="res://art/WindowBackground_Wife.png" id="48_rm0al"]
 [ext_resource type="Texture2D" uid="uid://2k08vlv6gvt" path="res://art/WindowBackground_Daughter.png" id="49_i4re6"]
 [ext_resource type="Texture2D" uid="uid://1mlgept7r6iq" path="res://art/WindowBackground_Son.png" id="50_pf7vy"]
-[ext_resource type="PackedScene" uid="uid://tof0qpjy58xc" path="res://Scenes/door_transition.tscn" id="54_3hbvx"]
+[ext_resource type="PackedScene" uid="uid://tof0qpjy58xc" path="res://scenes/door_transition.tscn" id="54_3hbvx"]
+[ext_resource type="Texture2D" uid="uid://2ailwp7iyb5o" path="res://art/Car3-Car4-Transition.png" id="55_7ixpq"]
+[ext_resource type="Texture2D" uid="uid://bddn6bhnexi3b" path="res://art/Car4-Car5-Transition.png" id="56_bk1p3"]
+[ext_resource type="Texture2D" uid="uid://jiyvdj1xijt0" path="res://art/Car5-Car6-Transition.png" id="57_n8ral"]
 
 [sub_resource type="AudioStreamPlaylist" id="AudioStreamPlaylist_bxfb1"]
 stream_count = 1
@@ -437,6 +440,13 @@ size = Vector2(361.33496, 611)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fnkle"]
 size = Vector2(212.05066, 1106.9048)
+
+[sub_resource type="Gradient" id="Gradient_7ixpq"]
+offsets = PackedFloat32Array(0.22356495, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_e3e5j"]
+gradient = SubResource("Gradient_7ixpq")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jb3kc"]
 shader = ExtResource("22_mg4q0")
@@ -840,9 +850,9 @@ shape = SubResource("RectangleShape2D_ukjcv")
 position = Vector2(1082.98, 100)
 
 [node name="backcar" type="Sprite2D" parent="." unique_id=1540966209]
-z_index = -3
-position = Vector2(7033.425, 36.000004)
-scale = Vector2(0.9627406, 0.89)
+z_index = -1
+position = Vector2(7191.925, 119.00001)
+scale = Vector2(0.75238854, 0.62011176)
 texture = ExtResource("10_ca42v")
 region_enabled = true
 region_rect = Rect2(2332.574, 0.42016602, 1507.6909, 1074.5186)
@@ -857,6 +867,11 @@ position = Vector2(302.30957, -9.307983)
 scale = Vector2(0.9999999, 0.99999946)
 shape = SubResource("RectangleShape2D_vurmi")
 debug_color = Color(0.65138775, 0.519554, 0, 0.41960785)
+
+[node name="Sprite2D" type="Sprite2D" parent="backcar" unique_id=667001361]
+position = Vector2(-403.48553, 2.3841858e-05)
+scale = Vector2(2.7480469, 1077.2252)
+texture = SubResource("GradientTexture1D_e3e5j")
 
 [node name="car_door6" type="Node2D" parent="." unique_id=1275310676]
 position = Vector2(7023.53, 4)
@@ -1082,16 +1097,19 @@ scale = Vector2(0.605, 0.605)
 position = Vector2(1575.6499, 122.99999)
 scale = Vector2(0.61788446, 0.605)
 locked = true
+topCoverImage = ExtResource("55_7ixpq")
 
 [node name="Doorway_3" parent="." unique_id=368961349 instance=ExtResource("54_3hbvx")]
 position = Vector2(4025.0002, 123)
 scale = Vector2(0.61788446, 0.605)
 locked = true
+topCoverImage = ExtResource("56_bk1p3")
 
 [node name="Doorway_4" parent="." unique_id=534608830 instance=ExtResource("54_3hbvx")]
-position = Vector2(6469, 123)
-scale = Vector2(0.61788446, 0.605)
+position = Vector2(6468.8247, 123)
+scale = Vector2(0.61855865, 0.605)
 locked = true
+topCoverImage = ExtResource("57_n8ral")
 
 [connection signal="body_entered" from="front_car/music_trigger" to="front_car/music_trigger" method="_on_body_entered"]
 [connection signal="body_entered" from="car_starter/music_trigger" to="car_starter/music_trigger" method="_on_body_entered"]
