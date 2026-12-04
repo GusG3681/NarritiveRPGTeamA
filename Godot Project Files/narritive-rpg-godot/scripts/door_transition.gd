@@ -5,6 +5,9 @@ extends Sprite2D
 
 @export var locked = false
 
+@export var topCoverImage = preload("res://art/Car2-Car3-Transition.png")
+var topScaler = Vector2(1.0, 0.93)
+
 var playerInArea = false
 var holdingForAnimation = false
 var open = false
@@ -15,6 +18,8 @@ var holdDoorOpenAferUnlock = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	anim.play("closed")
+	$DoorTop.texture = topCoverImage
+	$DoorTop.scale = topScaler
 	if locked:
 		lock()
 	else:
