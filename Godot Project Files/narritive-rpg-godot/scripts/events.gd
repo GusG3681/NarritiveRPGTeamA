@@ -19,3 +19,7 @@ signal finished_daughter_car
 
 #end of son car
 signal finished_son_car
+
+
+func player_walks_off():
+	get_tree().current_scene.get_first_node_in_group('player').walk_off_right()
