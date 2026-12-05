@@ -37,6 +37,21 @@ func move_to(x) -> void:
 	playingMoveAnimation = false
 	stop_walking()
 
+func walk_off_right() -> void:
+	playingMoveAnimation = true
+	$AnimatedSprite2D.play("Walk")
+	$AnimatedSprite2D.scale = walkScale
+	#turns right
+	if flip == 0:
+		flip = 1
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+	while position.x < 9000:
+		velocity.x = -SPEED
+		await get_tree().create_timer(0.0).timeout
+	velocity = Vector2(0, 0)
+	playingMoveAnimation = false
+	stop_walking()
+
 func _physics_process(delta: float) -> void:
 	
 	if playingMoveAnimation or not can_move:

@@ -1103,18 +1103,21 @@ scale = Vector2(0.605, 0.605)
 z_index = -2
 position = Vector2(1575.6499, 122.99999)
 scale = Vector2(0.61788446, 0.605)
+locked = true
 topCoverImage = ExtResource("55_7ixpq")
 
 [node name="Doorway_3" parent="." unique_id=368961349 instance=ExtResource("54_3hbvx")]
 z_index = -2
 position = Vector2(4036, 123)
 scale = Vector2(0.65384567, 0.605)
+locked = true
 topCoverImage = ExtResource("56_bk1p3")
 
 [node name="Doorway_4" parent="." unique_id=534608830 instance=ExtResource("54_3hbvx")]
 z_index = -2
 position = Vector2(6489.825, 123)
 scale = Vector2(0.61855865, 0.605)
+locked = true
 topCoverImage = ExtResource("57_n8ral")
 
 [node name="IntercomAngel" parent="." unique_id=127990159 instance=ExtResource("9_0tnpc")]
