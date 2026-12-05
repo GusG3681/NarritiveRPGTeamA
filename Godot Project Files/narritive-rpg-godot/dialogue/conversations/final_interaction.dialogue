@@ -3,7 +3,8 @@ PC: You’re…!
 
 IA: Surprised?
 IA: I will say, I didn’t expect someone as spineless as you to actually do it. 
-IA: The easy way out was right in front of you, and now of all times…you didn’t choose it. 
+IA: The easy way out was always right in front of you.
+#and now of all times…you didn’t choose it. 
 
 IA: Whatever, it’s just a little fluke, right?
 
@@ -130,6 +131,7 @@ IA: You don’t take it for granted.
 PC: I’ll try my best. 
 
 IA: Goodbye, Isko.
+$> Events.good_ending.emit()
 => END
 
 ~ bad_ending
@@ -146,4 +148,5 @@ IA: Thank you dear passenger for riding Death’s Transit!
 IA: We hope you rot in hell. 
 
 PC: …
+$> Events.bad_ending.emit()
 => END

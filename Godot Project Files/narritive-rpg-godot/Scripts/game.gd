@@ -118,12 +118,21 @@ func call_dialogue(dialogue_resource, blackscreen: bool = false, skip_fade: bool
 	dialogue_layer.add_child(dialogue)
 	dialogue.start_dialogue(blackscreen, skip_fade, fade_long)
 
+func play_credits() -> void:
+	pass
+
 #signal handlers
 func _on_bad_ending() -> void:
+	Global.fade_in()
+	await get_tree().create_timer(5.0).timeout
 	print("just got the bad ending")
+	play_credits()
 
 func _on_good_ending() -> void:
+	Global.fade_in()
+	await get_tree().create_timer(5.0).timeout
 	print("Just got the GOOD ENDING!!!")
+	play_credits()
 
 func _on_settings_request() -> void:
 	print("settings menu requested")
