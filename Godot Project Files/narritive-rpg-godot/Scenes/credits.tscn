@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://rq1n175dlgat" path="res://art/temporary_art/service_tunnel.png" id="1_ccovl"]
 [ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="2_1bamb"]
-[ext_resource type="Script" uid="uid://d2yy0ho83du8l" path="res://Scenes/back_to_main.gd" id="3_ccovl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pjc1l"]
 texture = ExtResource("1_ccovl")
@@ -96,23 +95,3 @@ WRITING
 fit_content = true
 scroll_following = true
 autowrap_mode = 0
-
-[node name="Label" type="Label" parent="." unique_id=915546152]
-layout_mode = 0
-offset_left = 360.0
-offset_top = 489.0
-offset_right = 733.0
-offset_bottom = 585.0
-text = "Back to Main Menu"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BackToMain" type="TextureButton" parent="." unique_id=882872865]
-layout_mode = 0
-offset_left = 360.0
-offset_top = 489.0
-offset_right = 741.0
-offset_bottom = 592.0
-script = ExtResource("3_ccovl")
-
-[connection signal="pressed" from="BackToMain" to="BackToMain" method="_on_pressed"]
