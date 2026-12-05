@@ -306,7 +306,7 @@ texture = ExtResource("1_e8mo3")
 script = ExtResource("2_o6fx4")
 
 [node name="first_left_door" type="Polygon2D" parent="." unique_id=1784156798]
-z_index = -2
+z_index = -3
 position = Vector2(20.811892, 145.94809)
 scale = Vector2(1.1395476, 1.5788139)
 texture = ExtResource("3_48ax3")
@@ -317,7 +317,7 @@ uv = PackedVector2Array(0, 0, 255.99998, 0, 264, 656, 0, 655.99994)
 libraries/ = SubResource("AnimationLibrary_ctg11")
 
 [node name="first_right_door" type="Polygon2D" parent="." unique_id=305069973]
-z_index = -2
+z_index = -3
 position = Vector2(112, 206.25693)
 scale = Vector2(1.1395476, 1.5911655)
 texture = ExtResource("3_48ax3")
@@ -325,7 +325,7 @@ polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -14
 uv = PackedVector2Array(296, 0, 624, 0, 624, 656, 303.99997, 656)
 
 [node name="second_left_door" type="Polygon2D" parent="." unique_id=99685462]
-z_index = -2
+z_index = -3
 position = Vector2(-109, 198)
 scale = Vector2(-1.14, 1.579)
 texture = ExtResource("3_48ax3")
@@ -333,7 +333,7 @@ polygon = PackedVector2Array(-232.38335, -267.88977, -149.13846, -234.05916, -14
 uv = PackedVector2Array(247.99994, 0, -64.00001, 0, -64, 656, 247.99997, 656)
 
 [node name="second_right_door" type="Polygon2D" parent="." unique_id=1533100066]
-z_index = -2
+z_index = -3
 position = Vector2(-9.999999, 139.99998)
 scale = Vector2(-1.14, 1.591)
 texture = ExtResource("3_48ax3")
@@ -354,13 +354,13 @@ shape = SubResource("RectangleShape2D_71ve3")
 debug_color = Color(0.9173503, 7.296622e-05, 0.707847, 0.41960785)
 
 [node name="background_top" type="Sprite2D" parent="." unique_id=766671963]
-z_index = -3
+z_index = -4
 position = Vector2(1.9999604, 60.99997)
 scale = Vector2(1.9140623, 666)
 texture = SubResource("GradientTexture1D_ms3bu")
 
 [node name="background_bottom" type="Sprite2D" parent="." unique_id=839450349]
-z_index = -3
+z_index = -4
 position = Vector2(3.507347, 869.2064)
 scale = Vector2(7.827896, 15.631452)
 texture = SubResource("GradientTexture2D_xt5r8")
@@ -371,7 +371,7 @@ position = Vector2(0.25, 0)
 texture = ExtResource("4_48ax3")
 
 [node name="DoorTop" type="Sprite2D" parent="." unique_id=866565710]
-z_index = 2
+z_index = 3
 position = Vector2(0.25, -31)
 texture = ExtResource("4_48ax3")
 

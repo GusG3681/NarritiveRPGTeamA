@@ -56,6 +56,9 @@ func _ready() -> void:
 		ui_layer.add_to_group("dialogue_layer")
 		add_child(ui_layer)
 	dialogue_layer = get_tree().get_first_node_in_group("dialogue_layer")
+	
+	#player main character where it auto reveals the IA at the final car (no scribble)
+	$IntercomAngel.scribble_turn_off()
 
 	#will connect events custom signal handlers
 	Events.good_ending.connect(_on_good_ending)
