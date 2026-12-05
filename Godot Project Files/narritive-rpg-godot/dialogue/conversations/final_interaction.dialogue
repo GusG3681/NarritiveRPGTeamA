@@ -131,7 +131,7 @@ IA: You don’t take it for granted.
 PC: I’ll try my best. 
 
 $> Events.good_ending.emit()
-$> player_walks_off()
+$> Events.player_walks_off()
 IA: Goodbye, Isko.
 => END
 

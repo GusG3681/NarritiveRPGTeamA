@@ -124,13 +124,13 @@ func play_credits() -> void:
 #signal handlers
 func _on_bad_ending() -> void:
 	Global.fade_in()
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	print("just got the bad ending")
 	play_credits()
 
 func _on_good_ending() -> void:
 	Global.fade_in()
-	await get_tree().create_timer(5.0).timeout
+	await get_tree().create_timer(3.0).timeout
 	print("Just got the GOOD ENDING!!!")
 	play_credits()
 
