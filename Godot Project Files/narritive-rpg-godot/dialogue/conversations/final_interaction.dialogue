@@ -130,8 +130,9 @@ IA: You don’t take it for granted.
 
 PC: I’ll try my best. 
 
-IA: Goodbye, Isko.
 $> Events.good_ending.emit()
+$> player_walks_off()
+IA: Goodbye, Isko.
 => END
 
 ~ bad_ending
@@ -147,6 +148,6 @@ IA: Oh? And look at that. We’re at our last stop.
 IA: Thank you dear passenger for riding Death’s Transit!
 IA: We hope you rot in hell. 
 
-PC: …
 $> Events.bad_ending.emit()
+PC: …
 => END

@@ -106,3 +106,6 @@ const MEMORABILIA = {
 		name = "School Pamphlet",
 	}
 }
+
+func timer_func(time):
+	await get_tree().create_timer(5.0).timeout
