@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://ca0bw0074hwsy"]
 
-[ext_resource type="Texture2D" uid="uid://rq1n175dlgat" path="res://art/temporary_art/service_tunnel.png" id="1_c1t8d"]
-[ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="2_g4wvt"]
+[ext_resource type="Texture2D" uid="uid://rq1n175dlgat" path="res://art/temporary_art/service_tunnel.png" id="1_ccovl"]
+[ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="2_1bamb"]
+[ext_resource type="Script" uid="uid://d2yy0ho83du8l" path="res://Scenes/back_to_main.gd" id="3_ccovl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pjc1l"]
-texture = ExtResource("1_c1t8d")
+texture = ExtResource("1_ccovl")
 
 [node name="Credits" type="Control" unique_id=779823350]
 layout_mode = 3
@@ -37,16 +38,21 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/shadow_outline_size = 16
-theme_override_fonts/font = ExtResource("2_g4wvt")
+theme_override_fonts/font = ExtResource("2_1bamb")
 theme_override_font_sizes/font_size = 65
 text = "Death's Transit"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2098203698]
-layout_mode = 1
-offset_left = 387.0
-offset_top = 128.0
-offset_right = 764.0
-offset_bottom = 489.0
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=174468276]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 120.0
+offset_right = 757.0
+offset_bottom = 771.0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="credits" type="RichTextLabel" parent="ScrollContainer" unique_id=2098203698]
+layout_mode = 2
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
 text = "ART
@@ -70,4 +76,33 @@ WRITING
 ..........................................Amy Wong
 ..................................Ronan Ordonez
 ...................................Joseph Beriner"
+fit_content = true
 scroll_following = true
+autowrap_mode = 0
+
+[node name="bg_placeholder2" type="Panel" parent="." unique_id=1391005186]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -328.0
+offset_top = 444.0
+offset_right = 1295.0
+offset_bottom = 682.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pjc1l")
+
+[node name="BackToMain" type="TextureButton" parent="." unique_id=882872865]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 489.0
+offset_right = 741.0
+offset_bottom = 592.0
+script = ExtResource("3_ccovl")
+
+[node name="Label" type="Label" parent="BackToMain" unique_id=915546152]
+layout_mode = 0
+offset_right = 373.0
+offset_bottom = 96.0
+text = "Back to Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BackToMain" to="BackToMain" method="_on_pressed"]
