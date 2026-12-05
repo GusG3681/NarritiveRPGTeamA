@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://ca0bw0074hwsy"]
+
+[ext_resource type="Texture2D" uid="uid://rq1n175dlgat" path="res://art/temporary_art/service_tunnel.png" id="1_c1t8d"]
+[ext_resource type="FontFile" uid="uid://dneulk5dknml" path="res://fonts/title_fanfareticker.ttf" id="2_g4wvt"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pjc1l"]
+texture = ExtResource("1_c1t8d")
+
+[node name="Credits" type="Control" unique_id=779823350]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bg_placeholder" type="Panel" parent="." unique_id=691309404]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = -328.0
+offset_top = -20.0
+offset_right = 1295.0
+offset_bottom = 682.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_pjc1l")
+
+[node name="title_placeholder" type="Label" parent="." unique_id=1231066314]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -249.0
+offset_top = 9.0
+offset_right = 249.0
+offset_bottom = 76.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 16
+theme_override_fonts/font = ExtResource("2_g4wvt")
+theme_override_font_sizes/font_size = 65
+text = "Death's Transit"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2098203698]
+layout_mode = 1
+offset_left = 387.0
+offset_top = 128.0
+offset_right = 764.0
+offset_bottom = 489.0
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "ART
+................................................Alan Ta
+.........................................Annie Feng
+............................................Judas Gai
+...................................Allyson Maeda
+PROGRAMMING
+.................................Gustavo Gomez
+.........................................Carol Guan
+...................................Allyson Maeda
+.............................Christopher Wabs
+.................................Ronan Ordonez
+GAME DESIGN
+........................................Keyou Zhou
+AUDIO
+...................................Joseph Bernier
+UI/UX
+.................................Ronan Ordonez
+WRITING
+..........................................Amy Wong
+..................................Ronan Ordonez
+...................................Joseph Beriner"
+scroll_following = true
