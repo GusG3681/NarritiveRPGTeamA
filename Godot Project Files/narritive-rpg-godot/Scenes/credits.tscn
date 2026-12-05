@@ -30,9 +30,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -249.0
-offset_top = 9.0
+offset_top = 15.0
 offset_right = 249.0
-offset_bottom = 76.0
+offset_bottom = 82.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/shadow_offset_x = 3
@@ -44,9 +44,9 @@ text = "Death's Transit"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=174468276]
 layout_mode = 0
-offset_left = 370.0
+offset_left = 180.0
 offset_top = 120.0
-offset_right = 757.0
+offset_right = 571.145
 offset_bottom = 771.0
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
@@ -65,8 +65,25 @@ PROGRAMMING
 .........................................Carol Guan
 ...................................Allyson Maeda
 .............................Christopher Wabs
-.................................Ronan Ordonez
-GAME DESIGN
+.................................Ronan Ordonez"
+fit_content = true
+scroll_following = true
+autowrap_mode = 0
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="." unique_id=10351825]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 120.0
+offset_right = 991.145
+offset_bottom = 771.0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="credits" type="RichTextLabel" parent="ScrollContainer2" unique_id=189281905]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "GAME DESIGN
 ........................................Keyou Zhou
 AUDIO
 ...................................Joseph Bernier
@@ -80,14 +97,15 @@ fit_content = true
 scroll_following = true
 autowrap_mode = 0
 
-[node name="bg_placeholder2" type="Panel" parent="." unique_id=1391005186]
-modulate = Color(0, 0, 0, 1)
+[node name="Label" type="Label" parent="." unique_id=915546152]
 layout_mode = 0
-offset_left = -328.0
-offset_top = 444.0
-offset_right = 1295.0
-offset_bottom = 682.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_pjc1l")
+offset_left = 360.0
+offset_top = 489.0
+offset_right = 733.0
+offset_bottom = 585.0
+text = "Back to Main Menu"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BackToMain" type="TextureButton" parent="." unique_id=882872865]
 layout_mode = 0
@@ -96,13 +114,5 @@ offset_top = 489.0
 offset_right = 741.0
 offset_bottom = 592.0
 script = ExtResource("3_ccovl")
-
-[node name="Label" type="Label" parent="BackToMain" unique_id=915546152]
-layout_mode = 0
-offset_right = 373.0
-offset_bottom = 96.0
-text = "Back to Main Menu"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [connection signal="pressed" from="BackToMain" to="BackToMain" method="_on_pressed"]

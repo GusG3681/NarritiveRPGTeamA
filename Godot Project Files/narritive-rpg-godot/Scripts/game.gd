@@ -119,7 +119,7 @@ func call_dialogue(dialogue_resource, blackscreen: bool = false, skip_fade: bool
 	dialogue.start_dialogue(blackscreen, skip_fade, fade_long)
 
 func play_credits() -> void:
-	pass
+	get_tree().change_scene_to_file("res://Scenes/credits.tscn")
 
 #signal handlers
 func _on_bad_ending() -> void:
